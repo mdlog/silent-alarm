@@ -97,7 +97,7 @@
   border-radius: 99px;
   background: var(--red-ink);
   color: #fff;
-  font: 600 12px/20px var(--app-sans);
+  font: 600 13px/20px var(--app-sans);
   text-align: center;
 }
 .app-main {
@@ -907,7 +907,10 @@
 .app-main .ledger-sub,
 .app-main .event-circuit,
 .app-main .event-row code,
-.app-main .back-button {
+.app-main .back-button,
+.app-main .alarm-id,
+.app-main .alarm-countdown > small,
+.app-main .alarm-card code {
   font-size: 13px;
 }
 .app-main .keyboard-hint {
@@ -1165,7 +1168,7 @@
     padding: 6px 4px;
     border-radius: 7px;
     color: #4a4e45;
-    font: 500 12px var(--app-sans);
+    font: 500 13px var(--app-sans);
     text-decoration: none;
   }
   .app-tab[aria-current='page'] {
@@ -1179,7 +1182,7 @@
     right: 6px;
     margin: 0;
     min-width: 18px;
-    font-size: 11px;
+    font-size: 13px;
     line-height: 18px;
   }
   .app-tabbar .app-nav-deposit {

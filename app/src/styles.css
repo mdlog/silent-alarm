@@ -119,3 +119,5 @@ button.guardian-button:hover:not(:disabled){background:#cdd4c6}
 .add-funds{margin-top:19px}.add-funds .amount-field input{font-size:17px}
 .new-bundle{margin-top:17px;border-top:1px solid #e1dfd7;padding-top:12px}.new-bundle summary{cursor:pointer;color:#5c6557;font-size:14px}.new-bundle form{display:flex;flex-direction:column;gap:9px;margin-top:10px}.new-bundle .bundle-input{min-height:90px}
 .wm-prover{display:flex;flex-direction:column;gap:7px;margin-top:8px}.wm-prover input{height:34px;padding:0 9px;border:1px solid #cfcdc3;border-radius:3px;background:#fff;color:#20241f;font:14px var(--mono)}
+/* Evidence page: data rows and notes at 13px, like body text; chart axis labels and uppercase headers keep 11px. */
+.preprod-tx,.preprod-tx .mono,.preprod-tx code,.preprod-tx a,.bench-row,.bench-row strong,.bench-row>strong,.evidence-heading>p,.harness-head p,.harness-table td strong,.harness-table td:nth-child(3),.harness-table td:nth-child(4),.pvalue,.pvalue small,.check-section p,.check-section pre,.activity-empty p,.preprod-empty small{font-size:13px}
