@@ -1,5 +1,5 @@
 // The header wallet: a Connect wallet button for 1AM, then the connected account
-// (address, DUST, key store) at the top right. Pages behind ChainGate send the
+// (address, DUST, key store) at the top right. The dashboard's gate card sends the
 // user here too, so connect and unlock happen in one place.
 import { useEffect, useRef, useState } from 'react';
 import { Check, ChevronDown, Copy, ExternalLink, KeyRound, LogOut, RefreshCw, Wallet } from 'lucide-react';

@@ -9,7 +9,7 @@ Silent Alarm is a NIGHT vault with four valid PINs: one normal PIN and three dur
 > | Part | State |
 > |---|---|
 > | Contract | Complete: 7 circuits, compiled with keys |
-> | Tests | 159 pass: crypto 10, contracts 92, app 47, harness 10 |
+> | Tests | 177 pass: crypto 10, contracts 92, app 65, harness 10 |
 > | App | On chain only (Midnight Preview), every call through the 1AM wallet. The in-process Simulator is kept for the tests, the harness and the bench; the app no longer has a Simulator mode or a `/demo` page |
 > | On chain | End-to-end run on Preview, 27 Nov 2026: all seven circuits confirmed, three contract refusals recorded, every proof made on a local proof server. See [the run](#the-run-27-nov-2026) and `judges/onchain.json` |
 >
@@ -108,7 +108,7 @@ They cannot be in two places at once: the guardian is remote and unknown to them
   - Confirmed on 27 Nov 2026: 1AM proves on its own server (`api-preview.1am.xyz` on Preview). With 1AM's prover, the PIN reaches 1AM.
   - The app can prove on a proof server you run instead: wallet menu → **Proofs are made by** → Change, after `docker run -p 6300:6300 midnightntwrk/proof-server:9.0.2`. 1AM then only balances, signs and submits; its own fee proof carries none of this app's witnesses.
   - The choice is kept per browser. If the chosen server is down, proving fails and says so; the app never falls back to 1AM's prover on its own.
-- **Keys in the browser.** Between Guardian setup and opening the deployed vault, the guardian key waits in the browser's `localStorage`; after that it moves into the encrypted private-state store. The setup bundle (no PINs, no secret) also waits there, so a reload does not lose it. The PINs are shown once and never stored.
+- **Keys in the browser.** Between making the guardian key (New vault, step 1) and opening the deployed vault, the guardian key waits in the browser's `localStorage`; after that it moves into the encrypted private-state store. The setup bundle (no PINs, no secret) also waits there, so a reload does not lose it. The PINs are shown once and never stored.
 - **The key-store passphrase cannot be recovered.** The first unlock on an account asks for it twice and keys the store to it; any other passphrase is then rejected at unlock. Losing it loses the vault keys this browser holds.
 
 ## Evidence
@@ -121,7 +121,7 @@ They cannot be in two places at once: the guardian is remote and unknown to them
 |---|---|---|
 | `packages/crypto` | 10 | ElGamal, re-randomisation, commitments, setup, CSPRNG shuffle, χ² |
 | `contracts` | 92 | Every circuit and assert, unlock-window edges, clock near zero, taint ordering, re-arm, and the attack scenarios above as end-to-end tests |
-| `app` | 47 | The on-chain rules (clawback lead, the re-arm bundle check, DUST display, proof-server URL, the call log and which calls count as evidence in `judges/onchain.json`), whose words an error message quotes (wallet, prover or contract), retrying reads the indexer briefly misses, key-store unlock against a real LevelDB (new store typed twice, wrong passphrase rejected), the indexer wait after deploy, wallet errors, guardian scheduling and taint classification, the bundle codec, units, and the Simulator client running the whole withdraw / clawback / sweep / re-arm script |
+| `app` | 65 | The dashboard's routes and old-page redirects, its setup checklist, per-vault guardian signals and policy form; the on-chain rules (clawback lead, the re-arm bundle check, DUST display, proof-server URL, the call log and which calls count as evidence in `judges/onchain.json`), whose words an error message quotes (wallet, prover or contract), retrying reads the indexer briefly misses, key-store unlock against a real LevelDB (new store typed twice, wrong passphrase rejected), the indexer wait after deploy, wallet errors, guardian scheduling and taint classification, the bundle codec, units, and the Simulator client running the whole withdraw / clawback / sweep / re-arm script |
 | `harness` | 10 | Statistics helpers, plus a small-N smoke run of every distinguisher with a regression guard (constant transcript length across slots) |
 
 ### Statistical harness (`harness/`)
@@ -215,15 +215,21 @@ PROOF_SERVER=http://127.0.0.1:6301 npm run bench
 
 ### The app
 
-Every page needs 1AM connected and the key store unlocked: both happen in the wallet menu at the top right. The first unlock on an account asks for the passphrase twice.
+One dashboard per vault. Every screen needs 1AM connected and the key store unlocked: both happen in the wallet menu at the top right, and the first unlock on an account asks for the passphrase twice. The vault picker in the top bar switches vaults, starts a new one, or opens one by its contract address.
 
 | Route | What |
 |---|---|
-| `/owner` | The owner's wallet: balance, send, PIN pad, activity, add funds, and "Guardian gave you new PINs?" after a re-arm. No red, ever: an attacker over the owner's shoulder sees an ordinary wallet |
-| `/guardian` | The console: decrypted flags, the SILENT ALARM card with its clawback countdown, "Victim is safe → claw back now", sweep, re-arm, and the call log export |
-| `/guardian/setup` | Key, four PINs ("tell the owner in person"), the owner's slot bundle |
-| `/owner/setup` | Deploy from the bundle: recovery address, time-lock, cap, optional first deposit |
+| `/` | Welcome and **Connect 1AM wallet**; goes to `/app` once the key store is open |
+| `/app` | Overview: what to do next ("Finish setting up"), open alarms with their clawback (only in a browser that holds the vault's guardian key), balance, time-lock, limit, and the withdrawals with **Release** |
+| `/app/withdraw` | Send, PIN pad, "Sent ✓". The same for every PIN, and no red, ever: an attacker over the owner's shoulder sees an ordinary wallet |
+| `/app/deposit` | Add funds from the wallet |
+| `/app/activity` | The withdrawals, and every call this browser made, with its transaction |
+| `/app/guardian` | Only for a vault whose guardian key is in this browser: decrypted flags, the SILENT ALARM card with its clawback countdown, "Victim is safe → claw back now", sweep, re-arm, and the call log export |
+| `/app/settings` | Name, contract address, time-lock, limit, guardian status, and "Guardian gave you new PINs?" after a re-arm |
+| `/app/new` | A new vault in four steps: guardian key and PINs (or "I have a bundle from my guardian"), policy, deploy and fund, activate |
 | `/judges` | The evidence above, and the on-chain transactions once recorded |
+
+The pages before the dashboard redirect: `/owner` to `/app`, `/guardian` to `/app/guardian`, `/guardian/setup` and `/owner/setup` to `/app/new`.
 
 ## End-to-end test on chain (Preview)
 
@@ -238,20 +244,22 @@ It needs a funded 1AM account, so a person on the team runs it.
 2. **Serve the app.** `npm run dev` serves the ZK artifacts from `contracts/src/managed/vault` at `/zk/vault/`. For a hosted build, run `npm run compile && npm run build` and host `app/dist` (`public/_redirects` handles routes).
 3. **Proof server (recommended).** `docker run -p 6300:6300 midnightntwrk/proof-server:9.0.2`, then in the wallet menu: **Proofs are made by** → Change → `http://localhost:6300`. Without it, 1AM's server proves, and sees the PIN.
 4. **Connect and unlock.** Click **Connect wallet** and approve in 1AM. In the wallet menu, type a key-store passphrase (16+ characters, 3 kinds of character), then type it again. Keep it: it cannot be recovered.
-5. **Guardian setup** (`/guardian/setup`). Generate. Note the four PINs now: they are shown once. Two browsers: send the owner the bundle (copy or download).
-6. **Owner setup** (`/owner/setup`). The bundle fills in when guardian setup ran in this browser; otherwise paste it.
+5. **Guardian key.** In the guardian's browser: **New vault** (vault picker), step 1, **Generate key and PINs**. Note the four PINs now: they are shown once.
+   - One browser: **Continue: set up the vault here too**.
+   - Two browsers: send the owner the bundle (copy or download), then **Done: the owner sets up the vault**. Overview shows "Waiting for the owner".
+6. **Policy and deploy.** One browser: steps 2 and 3 follow. Two browsers: in the owner's browser, **New vault** → "I have a bundle from my guardian", and paste or open the bundle.
    - Recovery address: a different wallet's `mn_addr_preview1…`, ideally a cold one.
    - Time-lock: 15 min for a test run, 24 h by policy. Cap, and an optional first deposit.
-   - Deploy, and approve each call in 1AM. The app waits for the indexer, then opens the vault.
-7. **Activate.** One browser: the guardian key joins by itself and the app opens `/guardian`. Two browsers: the guardian pastes the contract address into "Open a vault". Then press **Prove guardian key**.
+   - **Deploy the vault**, and approve each call in 1AM. The app waits for the indexer, then opens the vault.
+7. **Activate.** One browser: the guardian key joins by itself; step 4 shows **Activate**. Two browsers: the owner copies the contract address from step 4 (or Settings), the guardian pastes it into **Open by address** (vault picker, or the "Waiting for the owner" card), then presses **Activate now** on Overview.
 8. **Run the beats.** Together they call all seven circuits.
-   - Owner: **Add funds** if the vault is empty. One withdrawal with the normal PIN, then one with a duress PIN (the destination can be your own address).
-   - Guardian: **Attempt clawback** on the normal one: it is rejected at proving, and the log records that.
-   - Guardian: the duress one claws back by itself 5 min before its unlock while `/guardian` is open, or press **Victim is safe → claw back now**. The vault freezes.
-   - Guardian: **Sweep** every withdrawal the console marks *Tainted*. Owner, after the unlock: **Release** the others.
-   - Guardian: **Re-arm with fresh PINs** once nothing is pending. One browser: the owner's bundle updates by itself. Two browsers: the owner pastes the new bundle under "Guardian gave you new PINs?". Then one withdrawal with a new PIN.
+   - Owner: **Deposit** if the vault is empty. In **Withdraw**: one withdrawal with the normal PIN, then one with a duress PIN (the destination can be your own address).
+   - Guardian: in **Guardian**, **Attempt clawback** on the normal one: it is rejected at proving, and the log records that.
+   - Guardian: the duress one claws back by itself 5 min before its unlock while the app is open on any page, or press **Victim is safe → claw back now** (Overview or Guardian). The vault freezes.
+   - Guardian: **Sweep** every withdrawal the ledger marks *Tainted*. Owner, after the unlock: **Release** the others (Overview or Activity).
+   - Guardian: **Re-arm with fresh PINs** once nothing is pending. One browser: the owner's bundle updates by itself. Two browsers: the owner pastes the new bundle in **Settings**, under "Guardian gave you new PINs?". Then one withdrawal with a new PIN.
 9. **Record the run.**
-   - On `/guardian`: **Export for judges/onchain.json**. The call log survives reloads in this browser and includes the deploy.
+   - In **Guardian** or **Activity**: **Export for judges/onchain.json**. The call log survives reloads in this browser and includes the deploy.
    - Save it as `judges/onchain.json` (two browsers: merge the `txs` arrays; keep `"network": "preview"`) and run `npm run snapshot`. On Preview each confirmed transaction already links to [Midnight Explorer](https://preview.midnightexplorer.com), a community-run explorer; a call the contract refused has no link, since it never reached the chain.
 
 **Gate items, after the run below:**
