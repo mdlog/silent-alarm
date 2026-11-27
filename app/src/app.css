@@ -402,6 +402,148 @@
   color: #3b3f37;
 }
 
+/* ---- sections: withdraw, deposit, activity, settings ---- */
+.app-narrow,
+.app-withdraw {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.app-withdraw-balance strong {
+  display: block;
+  margin: 4px 0 12px;
+  font: 600 32px/1.1 var(--app-sans);
+}
+.app-withdraw-balance strong small,
+.app-stat strong small {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--app-muted);
+}
+.app-cap {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--app-muted);
+}
+.app-cap-bar {
+  height: 5px;
+  margin: 7px 0 18px;
+  border-radius: 3px;
+  background: #e3e2da;
+  overflow: hidden;
+}
+.app-cap-bar i {
+  display: block;
+  height: 100%;
+  background: var(--olive);
+}
+.app-note {
+  display: flex;
+  gap: 9px;
+  margin: 0;
+  color: var(--app-muted);
+  font-size: 13px;
+}
+.app-note svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--olive);
+}
+.app-main .add-funds {
+  margin-top: 0;
+}
+.app-main .new-bundle {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.app-main .new-bundle summary {
+  font-weight: 500;
+  color: var(--ink);
+}
+.app-main .owner-activity {
+  padding: 0;
+}
+.app-facts {
+  margin: 0;
+  display: grid;
+}
+.app-facts > div {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.app-facts > div:last-child {
+  border-bottom: 0;
+}
+.app-facts dt {
+  color: var(--app-muted);
+  font-size: 14px;
+}
+.app-facts dd {
+  margin: 0;
+  min-width: 0;
+}
+.app-facts-address {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.app-facts-address code,
+.app-address {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font: 13px var(--mono);
+  color: #3b3f37;
+}
+
+/* The call log was drawn for the dark guardian page; here it sits on a light card.
+   A failed call is amber, not red: this list is on the owner's phone too. */
+.app-events .event-section {
+  margin-top: 0;
+}
+.app-events .event-heading h2 {
+  color: var(--ink);
+}
+.app-events .export-button {
+  border-color: #c9c7be;
+  border-radius: 7px;
+  color: var(--ink);
+  font-size: 13px;
+}
+.app-events .export-button:hover {
+  background: #fff;
+}
+.app-events .event-list {
+  border-top-color: var(--line);
+}
+.app-events .event-row {
+  border-bottom-color: #e4e2d9;
+  color: #3b3f37;
+  font-size: 14px;
+}
+.app-events .event-row time,
+.app-events .event-row code,
+.app-events .event-row.event-empty {
+  color: var(--app-muted);
+}
+.app-events .event-circuit {
+  color: var(--ink);
+}
+.app-events .event-dot {
+  background: var(--olive);
+}
+.app-events .event-dot.event-bad {
+  background: #9a7b3f;
+}
+
 /* ---- phones ---- */
 @media (max-width: 720px) {
   .app-shell {
@@ -439,6 +581,13 @@
   }
   .app-stats {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .app-facts > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .app-facts-address {
+    flex-wrap: wrap;
   }
   .app-tabbar {
     position: fixed;

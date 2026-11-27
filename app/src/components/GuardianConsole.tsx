@@ -431,7 +431,7 @@ export function AlarmCard({
   );
 }
 
-function EventLog({ vault }: { vault: VaultClient }) {
+export function EventLog({ vault }: { vault: VaultClient }) {
   const s = useStore();
   const list = s.events.filter((e) => e.vaultId === vault.id).slice(0, 10);
   return (

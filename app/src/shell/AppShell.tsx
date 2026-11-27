@@ -4,12 +4,16 @@ import type { ReactElement } from 'react';
 import { ArrowDownToLine, ArrowUpRight, FileCheck2, History, KeyRound, LayoutDashboard, Plus, Settings, ShieldAlert, Wallet } from 'lucide-react';
 import { connect1AM, openWalletMenu, use1AM, WalletButton } from '../components/WalletMenu';
 import { Brand } from '../components/ui';
-import { Link, navigate } from '../router';
+import { Link } from '../router';
 import { selectedVault, useStore, vaultsOf } from '../store';
 import { CHAIN_LABEL, DEFAULT_NETWORK, ONE_AM } from '../vault/wallet';
 import { alarmCount, guardianSignals, type GuardianSignals } from './model';
 import { sectionPath, type Section } from './routes';
-import { OpenByAddress, VaultPicker } from './VaultPicker';
+import { VaultPicker } from './VaultPicker';
+import { ActivitySection } from '../sections/Activity';
+import { DepositSection } from '../sections/Deposit';
+import { SettingsSection } from '../sections/Settings';
+import { WithdrawSection } from '../sections/Withdraw';
 
 export const SECTION_LABEL: Record<Section, string> = {
   overview: 'Overview',
@@ -43,11 +47,11 @@ function Placeholder({ section }: { section: Section }) {
 /** One renderer per section. Sections without a vault show NoVault themselves. */
 export const SECTIONS: Record<Section, () => ReactElement> = {
   overview: () => <Placeholder section="overview" />,
-  withdraw: () => <Placeholder section="withdraw" />,
-  deposit: () => <Placeholder section="deposit" />,
-  activity: () => <Placeholder section="activity" />,
+  withdraw: () => <WithdrawSection />,
+  deposit: () => <DepositSection />,
+  activity: () => <ActivitySection />,
   guardian: () => <Placeholder section="guardian" />,
-  settings: () => <Placeholder section="settings" />,
+  settings: () => <SettingsSection />,
   new: () => <Placeholder section="new" />,
 };
 
@@ -197,22 +201,6 @@ export function GateCard() {
           {s.walletUi.error}
         </p>
       )}
-    </div>
-  );
-}
-
-/** For a section that needs a vault when none is selected. */
-export function NoVault() {
-  return (
-    <div className="app-card app-empty">
-      <h2 className="app-card-title">No vault yet</h2>
-      <p className="app-muted">Create a vault, or open one by its contract address (a guardian opens the vault the owner deployed).</p>
-      <div className="app-actions">
-        <button type="button" className="app-btn app-btn-primary" onClick={() => navigate('/app/new')}>
-          <Plus size={15} /> Create a vault
-        </button>
-      </div>
-      <OpenByAddress />
     </div>
   );
 }

@@ -1,18 +1,16 @@
-// The owner's phone. It must look and behave exactly the same whichever valid
-// PIN is typed: same screens, same copy, same timing, nothing stored. No red,
-// anywhere: an attacker standing over the owner sees an ordinary wallet.
+// The owner's pieces: the send form, the PIN pad, the proof screen, the activity
+// list, add funds and the new-bundle form. They must look and behave exactly the same
+// whichever valid PIN is typed: same screens, same copy, same timing, nothing stored.
+// No red, anywhere: an attacker standing over the owner sees an ordinary wallet.
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, Clock3, Fingerprint, LockKeyhole, RefreshCw, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Clock3, Fingerprint, LockKeyhole, RefreshCw } from 'lucide-react';
 import { act, bump, busy, toast, useStore } from '../store';
-import { errorMessage, fmtCountdown, fmtDelay, fmtNight, hex, shortHex, toPositiveUnits } from '../lib/format';
+import { errorMessage, fmtCountdown, fmtNight, hex, shortHex, toPositiveUnits } from '../lib/format';
 import { parseUserAddress } from '../lib/address';
 import { bundleFitsVault, decodeBundle } from '../lib/bundle';
-import { UNLOCK_MARGIN } from '@contract/scenario';
 import { Badge } from './ui';
 import type { CallStage, PendingView, VaultClient } from '../vault/types';
 import { CHAIN_LABEL } from '../vault/wallet';
-
-type Screen = { k: 'form' } | { k: 'pin'; dest: Uint8Array; amount: bigint } | { k: 'sent'; dest: Uint8Array; amount: bigint };
 
 const OWNER_COPY: [RegExp, (v: VaultClient) => string][] = [
   [/wrong PIN/, () => 'Wrong PIN. Try again.'],
@@ -22,116 +20,12 @@ const OWNER_COPY: [RegExp, (v: VaultClient) => string][] = [
   [/guardian not registered/, () => 'Your guardian has not activated this vault yet.'],
   [/amount must be positive/, () => 'Enter an amount.'],
 ];
-function ownerError(v: VaultClient, msg: string): string {
+export function ownerError(v: VaultClient, msg: string): string {
   for (const [re, f] of OWNER_COPY) if (re.test(msg)) return f(v);
   return msg;
 }
 
-export function OwnerApp({ vault }: { vault: VaultClient }) {
-  const s = useStore();
-  const [screen, setScreen] = useState<Screen>({ k: 'form' });
-  useEffect(() => {
-    setScreen({ k: 'form' });
-  }, [vault.id]);
-  let view;
-  try {
-    view = vault.view();
-  } catch {
-    return <div className="owner-columns">Loading vault…</div>;
-  }
-  const available = view.balance - view.outstanding;
-  const room = view.cap - view.outstanding;
-  const max = available < room ? available : room;
-  const stage = busy(s, vault);
-  const capPct = view.cap > 0n ? Number((view.outstanding * 1000n) / view.cap) / 10 : 0;
-  const state = !view.guardianReady ? 'WAITING FOR GUARDIAN' : view.frozen ? 'ON HOLD' : 'PROTECTED';
-
-  return (
-    <div className="owner-columns">
-      <section className="owner-phone-card wallet">
-        <div className="phone-topline">
-          <div>
-            <span className="online-dot" /> {state}
-          </div>
-          <span>
-            {CHAIN_LABEL.toUpperCase()} <span className="small-dot">·</span> {fmtDelay(view.delay).toUpperCase()}
-          </span>
-        </div>
-        <div className="owner-vault-name wallet-name">{vault.name.replace(/ · .*/, '')}</div>
-        <div className="owner-balance-caption">AVAILABLE BALANCE</div>
-        <div className="owner-balance">
-          {fmtNight(available)}
-          <small> NIGHT</small>
-        </div>
-        <div className="owner-cap">
-          <span>On its way · limit</span>
-          <span>
-            {fmtNight(view.outstanding)} / {fmtNight(view.cap)} NIGHT
-          </span>
-        </div>
-        <div className="cap-progress">
-          <i style={{ width: `${Math.min(100, capPct)}%` }} />
-        </div>
-
-        <div className="send-panel">
-          {screen.k === 'form' && (
-            <SendForm
-              vault={vault}
-              max={max > 0n ? max : 0n}
-              onNext={(dest, amount) => setScreen({ k: 'pin', dest, amount })}
-            />
-          )}
-          {screen.k === 'pin' && (
-            <>
-              {stage && <ProofScreen stage={stage} />}
-              {/* Stays mounted under the proof screen so a rejected PIN can show its message. */}
-              <PinPad
-                hidden={!!stage}
-                amount={screen.amount}
-                onCancel={() => setScreen({ k: 'form' })}
-                onPin={async (pin) => {
-                  const e = await act(vault, 'withdraw', () => vault.withdraw(pin, screen.dest, screen.amount));
-                  if (e.ok) {
-                    setScreen({ k: 'sent', dest: screen.dest, amount: screen.amount });
-                    return null;
-                  }
-                  return ownerError(vault, e.message);
-                }}
-              />
-            </>
-          )}
-          {screen.k === 'sent' && (
-            <div className="sent-screen sent">
-              <div className="sent-check">
-                <Check size={22} />
-              </div>
-              <span className="proof-kicker">WITHDRAWAL REQUESTED</span>
-              <h3>
-                Sent <span>✓</span>
-              </h3>
-              <p>Settles in about {fmtDelay(view.delay + Number(UNLOCK_MARGIN))}. You can release it from your activity then.</p>
-              <div className="sent-details">
-                <span>{fmtNight(screen.amount)} NIGHT</span>
-                <span>To {shortHex(hex(screen.dest), 4, 4)}</span>
-                <span>Time-locked</span>
-              </div>
-              <button className="button button-secondary owner-send" onClick={() => setScreen({ k: 'form' })}>
-                Done
-              </button>
-            </div>
-          )}
-        </div>
-        <div className="phone-safety-note">
-          <ShieldCheck size={15} />
-          <span>Every withdrawal waits before it settles. Nothing on this screen changes with the PIN you use.</span>
-        </div>
-      </section>
-      <Activity vault={vault} pending={view.pending} />
-    </div>
-  );
-}
-
-function SendForm({ vault, max, onNext }: { vault: VaultClient; max: bigint; onNext: (dest: Uint8Array, amount: bigint) => void }) {
+export function SendForm({ vault, max, onNext }: { vault: VaultClient; max: bigint; onNext: (dest: Uint8Array, amount: bigint) => void }) {
   const [amount, setAmount] = useState('');
   const [custom, setCustom] = useState('');
   const [err, setErr] = useState<string | null>(null);
@@ -204,7 +98,7 @@ const STAGE_COPY: Record<string, string> = {
   submitting: 'Submitting withdrawal',
 };
 
-function ProofScreen({ stage }: { stage: string }) {
+export function ProofScreen({ stage }: { stage: string }) {
   return (
     <div className="proof-screen" role="status">
       <div className="proof-orbit">
@@ -220,7 +114,7 @@ function ProofScreen({ stage }: { stage: string }) {
   );
 }
 
-function PinPad({
+export function PinPad({
   amount,
   hidden,
   onPin,
@@ -307,10 +201,12 @@ function PinPad({
   );
 }
 
-function Activity({ vault, pending }: { vault: VaultClient; pending: PendingView[] }) {
+/** The owner's withdrawals, with Release once a time-lock has run out. */
+export function OwnerActivity({ vault }: { vault: VaultClient }) {
   const s = useStore();
   const now = vault.now();
   const view = vault.view();
+  const pending: PendingView[] = view.pending;
   return (
     <section className="owner-activity">
       <div className="activity-heading">
@@ -386,8 +282,6 @@ function Activity({ vault, pending }: { vault: VaultClient; pending: PendingView
           It gives your guardian a chance to help if something feels wrong.
         </span>
       </div>
-      <AddFunds vault={vault} />
-      {vault.hasOwnerKeys && <NewBundle vault={vault} />}
     </section>
   );
 }
@@ -404,7 +298,7 @@ const DEPOSIT_STAGE: Record<NonNullable<CallStage>, string> = {
   submitting: 'Submitting deposit',
 };
 
-function AddFunds({ vault }: { vault: VaultClient }) {
+export function AddFunds({ vault }: { vault: VaultClient }) {
   const s = useStore();
   const [amount, setAmount] = useState('');
   const [err, setErr] = useState<string | null>(null);
@@ -431,7 +325,6 @@ function AddFunds({ vault }: { vault: VaultClient }) {
 
   return (
     <form className="add-funds" onSubmit={submit}>
-      <span className="section-label">ADD FUNDS</span>
       <label className="field-label" htmlFor="deposit-amount">
         Amount <span>FROM YOUR {(s.wallet?.name ?? 'wallet').toUpperCase()} BALANCE</span>
       </label>
@@ -462,7 +355,7 @@ function AddFunds({ vault }: { vault: VaultClient }) {
  * them. The guardian hands over a new bundle; this takes it only if its four commitments
  * are the ones now on chain. The form looks the same whatever PIN the owner uses.
  */
-function NewBundle({ vault }: { vault: VaultClient }) {
+export function NewBundle({ vault }: { vault: VaultClient }) {
   const [text, setText] = useState('');
   const [err, setErr] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
