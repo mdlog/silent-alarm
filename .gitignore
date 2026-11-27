@@ -11,3 +11,6 @@ contracts/src/managed/*/zkir/
 # wallet seeds and private state never enter the repo
 *.seed
 secrets/
+
+# Brainstorming mockups (local only)
+.superpowers/
