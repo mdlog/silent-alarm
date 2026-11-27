@@ -133,7 +133,7 @@ export function GuardianConsole({ vault }: { vault: VaultClient }) {
           {newPins.bundle && (
             <>
               <p className="rearm-hint">
-                Give the owner this new slot bundle too, privately. On their Owner page: "Guardian gave you new PINs?". If this browser also
+                Give the owner this new slot bundle too, privately. On their device, in Settings: "Guardian gave you new PINs?". If this browser also
                 holds the owner keys, it already has it.
               </p>
               <textarea className="bundle-input" readOnly value={newPins.bundle} />

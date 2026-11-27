@@ -514,38 +514,38 @@
 .app-events .event-section {
   margin-top: 0;
 }
-.app-events .event-heading h2 {
+.app-main .event-heading h2 {
   color: var(--ink);
 }
-.app-events .export-button {
+.app-main .export-button {
   border-color: #c9c7be;
   border-radius: 7px;
   color: var(--ink);
   font-size: 13px;
 }
-.app-events .export-button:hover {
+.app-main .export-button:hover {
   background: #fff;
 }
-.app-events .event-list {
+.app-main .event-list {
   border-top-color: var(--line);
 }
-.app-events .event-row {
+.app-main .event-row {
   border-bottom-color: #e4e2d9;
   color: #3b3f37;
   font-size: 14px;
 }
-.app-events .event-row time,
-.app-events .event-row code,
-.app-events .event-row.event-empty {
+.app-main .event-row time,
+.app-main .event-row code,
+.app-main .event-row.event-empty {
   color: var(--app-muted);
 }
-.app-events .event-circuit {
+.app-main .event-circuit {
   color: var(--ink);
 }
-.app-events .event-dot {
+.app-main .event-dot {
   background: var(--olive);
 }
-.app-events .event-dot.event-bad {
+.app-main .event-dot.event-bad {
   background: #9a7b3f;
 }
 
@@ -633,6 +633,300 @@
 }
 .app-alert strong {
   color: #7d1d16;
+}
+
+/* ---- guardian console, light ----
+   Drawn for the old dark guardian page. Red (--red-ink) only for alarms, DURESS,
+   frozen and the clawback and sweep buttons. */
+.app-main .console-loading {
+  color: var(--app-muted);
+}
+.app-main .guardian-overview {
+  border: 1px solid var(--line);
+  border-radius: var(--app-radius);
+  background: var(--app-surface);
+  overflow: hidden;
+}
+.app-main .overview-stat {
+  border-right-color: var(--line);
+  border-bottom-color: var(--line);
+}
+.app-main .overview-stat > span:first-child {
+  color: var(--app-muted);
+}
+.app-main .overview-stat strong {
+  font: 600 22px/1.2 var(--app-sans);
+  color: var(--ink);
+}
+.app-main .overview-stat strong small {
+  font: 500 13px var(--app-sans);
+  color: var(--app-muted);
+}
+.app-main .overview-stat > span:last-child {
+  font-size: 13px;
+  color: var(--app-muted);
+}
+.app-main .overview-status strong i {
+  background: var(--app-ok);
+}
+.app-main .overview-status strong i.status-off {
+  background: #a3a69b;
+}
+.app-main .overview-status strong i.status-frozen {
+  background: var(--red-ink);
+}
+.app-main .activate-banner {
+  border: 1px solid var(--line);
+  border-radius: var(--app-radius);
+  background: var(--app-surface);
+}
+.app-main .activate-icon {
+  border-color: #c9c7be;
+  color: var(--olive);
+}
+.app-main .activate-banner h3 {
+  font: 600 17px var(--app-sans);
+  color: var(--ink);
+}
+.app-main .activate-banner p {
+  font-size: 14px;
+  color: var(--app-muted);
+}
+.app-main .guardian-button {
+  border: 0;
+  border-radius: 7px;
+  background: #222722;
+  color: #f7f6ef;
+  font: 500 14px var(--app-sans);
+  cursor: pointer;
+}
+.app-main .guardian-button:hover:not(:disabled) {
+  background: #000;
+}
+.app-main .guardian-notice {
+  border: 1px solid #c9d6c2;
+  border-radius: 7px;
+  background: #eef2ea;
+  color: #2f4a2a;
+  font-size: 14px;
+}
+.app-main .guardian-notice.notice-fail {
+  border-color: #e2b8b3;
+  background: #fbf1ef;
+  color: #7d1d16;
+}
+
+.app-main .alarm-card {
+  margin-top: 0;
+  border: 1px solid #e2b8b3;
+  border-radius: var(--app-radius);
+  background: #fdf4f2;
+  box-shadow: none;
+  overflow: hidden;
+}
+.app-main .alarm-topline,
+.app-main .alarm-warning-grid {
+  border-color: #efd2ce;
+}
+.app-main .alarm-tag,
+.app-main .alarm-eyebrow,
+.app-main .alarm-id span,
+.app-main .alarm-warning-grid > div {
+  color: var(--red-ink);
+}
+.app-main .alarm-pulse,
+.app-main .alarm-track i {
+  background: var(--red-ink);
+}
+.app-main .alarm-id {
+  color: #6b5753;
+}
+.app-main .alarm-primary h2 {
+  font: 600 34px/1.1 var(--app-sans);
+  color: #3a1512;
+}
+.app-main .alarm-primary h2 small {
+  color: #7d4a45;
+}
+.app-main .alarm-primary p {
+  font-size: 13px;
+  color: #6b5753;
+}
+.app-main .alarm-primary p code {
+  color: #3a1512;
+}
+.app-main .alarm-countdown {
+  border: 1px solid #efd2ce;
+  border-radius: 7px;
+  background: #fff;
+}
+.app-main .alarm-countdown > span {
+  color: #9b2a21;
+}
+.app-main .alarm-countdown > small {
+  color: #6b5753;
+}
+.app-main .alarm-countdown strong {
+  color: #3a1512;
+}
+.app-main .alarm-track {
+  background: #f1d6d2;
+}
+.app-main .alarm-warning-grid p {
+  font-size: 13px;
+  color: #5c4b48;
+}
+.app-main .alarm-warning-grid strong {
+  color: #3a1512;
+}
+.app-main .alarm-hint {
+  font-size: 13px;
+  color: #6b5753;
+}
+.app-main .clawback-button,
+.app-main .frozen-actions .button {
+  border-radius: 7px;
+}
+
+.app-main .frozen-banner {
+  margin: 0;
+  border: 1px solid #e2b8b3;
+  border-radius: var(--app-radius);
+  background: #fbf1ef;
+  color: var(--red-ink);
+}
+.app-main .frozen-banner > div h3,
+.app-main .frozen-banner strong {
+  font: 600 16px var(--app-sans);
+  color: #7d1d16;
+}
+.app-main .frozen-banner p {
+  font-size: 14px;
+  color: #5c4b48;
+}
+.app-main .rearm-pins {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--app-radius);
+  background: var(--app-surface);
+}
+.app-main .rearm-pins-head h3 {
+  font: 600 18px var(--app-sans);
+  color: var(--ink);
+}
+.app-main .rearm-hint {
+  color: var(--app-muted);
+}
+
+.app-main .ledger-section {
+  margin-top: 0;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--app-radius);
+  background: var(--app-surface);
+}
+.app-main .ledger-heading h2,
+.app-main .event-heading h2 {
+  font: 600 18px var(--app-sans);
+  color: var(--ink);
+}
+.app-main .ledger-heading p {
+  font-size: 14px;
+  color: var(--app-muted);
+}
+.app-main .ledger-table th {
+  border-color: var(--line);
+  color: var(--app-muted);
+}
+.app-main .ledger-table td {
+  border-bottom-color: #e4e2d9;
+  color: #3b3f37;
+  font-size: 13px;
+}
+.app-main .ledger-table td.mono {
+  font-size: 13px;
+  color: #3b3f37;
+}
+.app-main .ledger-table tr.is-duress td {
+  background: #fdf4f2;
+}
+.app-main .ledger-sub {
+  color: var(--app-muted);
+}
+.app-main .flag-duress {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--red-ink);
+}
+.app-main .flag-normal {
+  font-size: 13px;
+  color: var(--app-muted);
+}
+.app-main .table-action {
+  color: #7a4f16;
+  font-size: 13px;
+  cursor: pointer;
+}
+.app-main .table-empty {
+  color: var(--app-muted) !important;
+}
+.app-main .badge-alarm,
+.app-main .ledger-table .badge-alarm {
+  background: #f8dcd8;
+  color: #8f1d15;
+}
+.app-main .badge-dark {
+  background: #e2e4de;
+  color: #3b3f37;
+}
+.app-main .badge-due {
+  background: #f3e6cf;
+  color: #6f4d12;
+}
+.app-guardian .console {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.app-guardian .activate-banner,
+.app-guardian .event-section {
+  margin-top: 0;
+}
+.app-guardian .event-section {
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--app-radius);
+  background: var(--app-surface);
+}
+
+/* ---- readability floors for the reused pieces (text >= 13px, contrast >= 4.5:1) ---- */
+.app-main .badge,
+.app-main .release-button,
+.app-main .activity-details small,
+.app-main .activity-status small,
+.app-main .ledger-sub,
+.app-main .event-circuit,
+.app-main .event-row code,
+.app-main .back-button {
+  font-size: 13px;
+}
+.app-main .keyboard-hint {
+  font-size: 13px !important;
+}
+.app-main .owner-lock-note {
+  font-size: 14px;
+  color: #55584f;
+}
+.app-main .send-panel-heading i {
+  color: #6b6d64;
+}
+.app-main .rearm-button {
+  background: var(--app-surface);
+  border-color: #c9c7be;
+  color: var(--ink);
+}
+.app-main .rearm-button:disabled {
+  opacity: 0.7;
 }
 
 /* ---- phones ---- */

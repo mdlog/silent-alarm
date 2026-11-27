@@ -12,6 +12,7 @@ import { sectionPath, type Section } from './routes';
 import { VaultPicker } from './VaultPicker';
 import { ActivitySection } from '../sections/Activity';
 import { DepositSection } from '../sections/Deposit';
+import { GuardianSection } from '../sections/Guardian';
 import { OverviewSection } from '../sections/Overview';
 import { SettingsSection } from '../sections/Settings';
 import { WithdrawSection } from '../sections/Withdraw';
@@ -51,7 +52,7 @@ export const SECTIONS: Record<Section, () => ReactElement> = {
   withdraw: () => <WithdrawSection />,
   deposit: () => <DepositSection />,
   activity: () => <ActivitySection />,
-  guardian: () => <Placeholder section="guardian" />,
+  guardian: () => <GuardianSection />,
   settings: () => <SettingsSection />,
   new: () => <Placeholder section="new" />,
 };
