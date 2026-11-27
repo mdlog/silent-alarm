@@ -9,8 +9,9 @@ const refusedByContract = (e: TxEvent) => !e.ok && /CONTRACT_EXECUTION_FAILED|fa
  * One vault's calls, oldest first: every confirmed transaction and every call the contract
  * refused. A wallet that would not answer or an indexer that briefly lost the contract
  * says nothing about the contract, so those failures are not evidence and are left out.
+ * With `explorer` (see explorerFor), each confirmed transaction links to its page there.
  */
-export function evidenceTxs(vaultName: string, vaultId: string, newestFirst: TxEvent[]): TxRecord[] {
+export function evidenceTxs(vaultName: string, vaultId: string, newestFirst: TxEvent[], explorer: string | null = null): TxRecord[] {
   return newestFirst
     .filter((e) => e.vaultId === vaultId && (e.ok || refusedByContract(e)))
     .reverse()
@@ -22,6 +23,7 @@ export function evidenceTxs(vaultName: string, vaultId: string, newestFirst: TxE
       timestamp: new Date(e.at * 1000).toISOString(),
       outcome: e.ok ? 'confirmed' : 'rejected-at-proving',
       message: e.message,
-      explorerUrl: '',
+      // A refusal never reached the chain, so it has nothing to link to.
+      explorerUrl: explorer && e.txHash ? `${explorer}/tx/${e.txHash}` : '',
     }));
 }

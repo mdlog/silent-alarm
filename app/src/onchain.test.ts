@@ -8,7 +8,7 @@ import { dustPercent } from './lib/format';
 import { chainLead } from './vault/guardian';
 import { proofServerUrl } from './vault/prover';
 import type { TxEvent, VaultClient } from './vault/types';
-import { connectHint } from './vault/wallet';
+import { connectHint, explorerFor } from './vault/wallet';
 
 describe('guardian clawback lead on chain', () => {
   it('leaves at least five minutes to prove and land a clawback before the unlock', () => {
@@ -116,5 +116,22 @@ describe('the evidence export (judges/onchain.json)', () => {
       ['sweep', 'confirmed', 'cc'],
     ]);
     expect(txs[0]).toMatchObject({ vault: 'E2E', block: 1, timestamp: new Date(at * 1000).toISOString(), explorerUrl: '' });
+  });
+
+  it('links each confirmed transaction to the explorer, and a refusal to nothing: it never reached the chain', () => {
+    const txs = evidenceTxs(
+      'E2E',
+      'v1',
+      [ev('clawback', false, 'flag is not DURESS [MIDNIGHT_JS_P_CONTRACT_EXECUTION_FAILED]'), ev('deploy', true, 'Deployed', { txHash: 'aa'.repeat(32), block: 1 })],
+      'https://preview.midnightexplorer.com',
+    );
+    expect(txs.map((t) => t.explorerUrl)).toEqual([`https://preview.midnightexplorer.com/tx/${'aa'.repeat(32)}`, '']);
+  });
+});
+
+describe('explorer', () => {
+  it('is known for Preview only', () => {
+    expect(explorerFor('preview')).toBe('https://preview.midnightexplorer.com');
+    expect(explorerFor('preprod')).toBeNull();
   });
 });

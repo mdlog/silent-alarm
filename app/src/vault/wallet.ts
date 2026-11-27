@@ -21,6 +21,15 @@ export const DEFAULT_NETWORK: ChainNetworkId = import.meta.env.VITE_NETWORK_ID =
 /** Display name of DEFAULT_NETWORK. */
 export const CHAIN_LABEL = DEFAULT_NETWORK === 'preprod' ? 'Preprod' : 'Preview';
 
+/**
+ * The block explorer for a network: Midnight Explorer (community-run) serves Preview at
+ * preview.midnightexplorer.com, with transactions at /tx/<64-hex hash>. Preprod has no
+ * explorer checked here yet.
+ */
+export function explorerFor(network: ChainNetworkId): string | null {
+  return network === 'preview' ? 'https://preview.midnightexplorer.com' : null;
+}
+
 type Connectors = Record<string, InitialAPI> | undefined;
 
 /** The 1AM connector found in this page. */

@@ -9,11 +9,11 @@ Silent Alarm is a NIGHT vault with four valid PINs: one normal PIN and three dur
 > | Part | State |
 > |---|---|
 > | Contract | Complete: 7 circuits, compiled with keys |
-> | Tests | 157 pass: crypto 10, contracts 92, app 45, harness 10 |
+> | Tests | 159 pass: crypto 10, contracts 92, app 47, harness 10 |
 > | App | On chain only (Midnight Preview), every call through the 1AM wallet. The in-process Simulator is kept for the tests, the harness and the bench; the app no longer has a Simulator mode or a `/demo` page |
 > | On chain | End-to-end run on Preview, 27 Nov 2026: all seven circuits confirmed, three contract refusals recorded, every proof made on a local proof server. See [the run](#the-run-27-nov-2026) and `judges/onchain.json` |
 >
-> **Not yet done:** a run with owner and guardian on two separate devices (this run held both roles in one browser), and explorer links for the transactions.
+> **Not yet done:** a run with owner and guardian on two separate devices (this run held both roles in one browser).
 
 ## How it works
 
@@ -121,7 +121,7 @@ They cannot be in two places at once: the guardian is remote and unknown to them
 |---|---|---|
 | `packages/crypto` | 10 | ElGamal, re-randomisation, commitments, setup, CSPRNG shuffle, χ² |
 | `contracts` | 92 | Every circuit and assert, unlock-window edges, clock near zero, taint ordering, re-arm, and the attack scenarios above as end-to-end tests |
-| `app` | 45 | The on-chain rules (clawback lead, the re-arm bundle check, DUST display, proof-server URL, the call log and which calls count as evidence in `judges/onchain.json`), whose words an error message quotes (wallet, prover or contract), retrying reads the indexer briefly misses, key-store unlock against a real LevelDB (new store typed twice, wrong passphrase rejected), the indexer wait after deploy, wallet errors, guardian scheduling and taint classification, the bundle codec, units, and the Simulator client running the whole withdraw / clawback / sweep / re-arm script |
+| `app` | 47 | The on-chain rules (clawback lead, the re-arm bundle check, DUST display, proof-server URL, the call log and which calls count as evidence in `judges/onchain.json`), whose words an error message quotes (wallet, prover or contract), retrying reads the indexer briefly misses, key-store unlock against a real LevelDB (new store typed twice, wrong passphrase rejected), the indexer wait after deploy, wallet errors, guardian scheduling and taint classification, the bundle codec, units, and the Simulator client running the whole withdraw / clawback / sweep / re-arm script |
 | `harness` | 10 | Statistics helpers, plus a small-N smoke run of every distinguisher with a regression guard (constant transcript length across slots) |
 
 ### Statistical harness (`harness/`)
@@ -252,7 +252,7 @@ It needs a funded 1AM account, so a person on the team runs it.
    - Guardian: **Re-arm with fresh PINs** once nothing is pending. One browser: the owner's bundle updates by itself. Two browsers: the owner pastes the new bundle under "Guardian gave you new PINs?". Then one withdrawal with a new PIN.
 9. **Record the run.**
    - On `/guardian`: **Export for judges/onchain.json**. The call log survives reloads in this browser and includes the deploy.
-   - Save it as `judges/onchain.json` (two browsers: merge the `txs` arrays; keep `"network": "preview"`), add explorer links if an explorer is available, and run `npm run snapshot`.
+   - Save it as `judges/onchain.json` (two browsers: merge the `txs` arrays; keep `"network": "preview"`) and run `npm run snapshot`. On Preview each confirmed transaction already links to [Midnight Explorer](https://preview.midnightexplorer.com), a community-run explorer; a call the contract refused has no link, since it never reached the chain.
 
 **Gate items, after the run below:**
 - (iii) `nativeToken()` is NIGHT on Preview, and `receiveUnshielded` / `sendUnshielded` move it. **Done** for the contract: `deposit` took 20 tNIGHT in, and `clawback` (3), `sweep` (2) and `finalize` (1) paid out; the vault's own accounting shows 5 NIGHT sent to recovery, and the recovery wallet's balance in 1AM rose by 5 tNIGHT.
@@ -261,7 +261,7 @@ It needs a funded 1AM account, so a person on the team runs it.
 
 ### The run, 27 Nov 2026
 
-One browser, one 1AM account holding both roles, a 15-minute vault (`51dd868a…49aa97`), 20 tNIGHT. The recovery address was a second account.
+One browser, one 1AM account holding both roles, a 15-minute vault (`51dd868a…49aa97`), 20 tNIGHT. The recovery address was a second account. Each confirmed transaction in `judges/onchain.json` links to its page on [Midnight Explorer](https://preview.midnightexplorer.com); every hash and block was checked against the public Preview indexer (`indexer.preview.midnight.network/api/v4/graphql`).
 
 | Step | Circuit | Block | Result |
 |---|---|---|---|

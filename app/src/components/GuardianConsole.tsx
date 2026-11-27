@@ -9,7 +9,7 @@ import { fmtClock, fmtCountdown, fmtDelay, fmtNight, hex, shortHex } from '../li
 import { classify, openAlarms, sweepable, type Row } from '../vault/guardian';
 import type { Circuit, TxEvent, VaultClient, VaultView } from '../vault/types';
 import { Badge, Button } from './ui';
-import { DEFAULT_NETWORK } from '../vault/wallet';
+import { DEFAULT_NETWORK, explorerFor } from '../vault/wallet';
 
 export const STATE_LABEL: Record<Row['state'], string> = {
   scheduled: 'Clawback scheduled',
@@ -477,7 +477,7 @@ export function PinCard({ pin, kind, index }: { pin: string; kind: 'normal' | 'd
 /** Download this vault's evidence (confirmed calls and contract refusals) in the shape judges/onchain.json expects (see README). */
 function exportRun(vault: VaultClient, events: TxEvent[]) {
   const view = vault.view();
-  const txs = evidenceTxs(vault.name, vault.id, events);
+  const txs = evidenceTxs(vault.name, vault.id, events, explorerFor(DEFAULT_NETWORK));
   const body = { network: DEFAULT_NETWORK, vaults: [{ name: vault.name, contractAddress: vault.id, delaySecs: view.delay }], txs, quizPair: null };
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(body, null, 2)], { type: 'application/json' }));
