@@ -1,58 +1,60 @@
-// Silent Alarm: one app, two roles (owner and guardian), on chain only: every call is
-// proved, balanced and paid through the 1AM wallet on Midnight (Preview by default).
+// Silent Alarm: one dashboard per vault, on chain only. Every call is proved, balanced
+// and paid through the 1AM wallet on Midnight (Preview by default).
 import { useEffect } from 'react';
 import { Toasts } from './components/Chrome';
-import { Footer, Header } from './components/ui';
-import { Link, usePath } from './router';
-import { Guardian } from './routes/Guardian';
-import { GuardianSetup } from './routes/GuardianSetup';
-import { Home } from './routes/Home';
+import { redirect, usePath } from './router';
 import { Judges } from './routes/Judges';
-import { Owner } from './routes/Owner';
-import { OwnerSetup } from './routes/OwnerSetup';
-
-const ROUTES: Record<string, () => React.ReactElement> = {
-  '/': Home,
-  '/guardian/setup': GuardianSetup,
-  '/owner/setup': OwnerSetup,
-  '/owner': Owner,
-  '/guardian': Guardian,
-  '/judges': Judges,
-};
-
-/** Page-level surface: the guardian console is the only dark (alarm) surface. */
-const SHELL: Record<string, string> = {
-  '/owner': 'paper-page owner-page',
-  '/guardian': 'guardian-shell',
-  '/guardian/setup': 'paper-page setup-page',
-  '/owner/setup': 'paper-page setup-page',
-  '/judges': 'paper-page judges-page',
-};
+import { AppShell, ShellTop } from './shell/AppShell';
+import { guardSection, resolveRoute } from './shell/routes';
+import { Welcome } from './shell/Welcome';
+import { selectedVault, useGuardianDaemon, useStore, useTicker, useVaultPolling } from './store';
+import { Link } from './router';
 
 export function App() {
-  const raw = usePath();
-  const path = raw.length > 1 ? raw.replace(/\/$/, '') : raw;
+  const path = usePath();
+  const s = useStore();
+  // Once, for every screen: the countdowns, the vault refresh, and the guardian's
+  // scheduled clawbacks keep running whichever section (or the evidence page) is open.
+  useTicker();
+  useVaultPolling();
+  useGuardianDaemon();
+  const route = resolveRoute(path, { unlocked: !!s.wallet && !!s.chainCtx });
+  const redirectTo = route.kind === 'redirect' ? route.to : null;
+  useEffect(() => {
+    if (redirectTo) redirect(redirectTo);
+  }, [redirectTo]);
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [path]);
-  const Page = ROUTES[path] ?? NotFound;
-  const dark = path === '/guardian';
-  return (
-    <div className={SHELL[path] ?? 'paper-page'}>
-      <Header path={path} dark={dark} />
-      <Page />
-      <Footer />
-      <Toasts />
-    </div>
-  );
-}
 
-function NotFound() {
+  let page: React.ReactElement | null = null;
+  if (route.kind === 'welcome') page = <Welcome />;
+  else if (route.kind === 'app') page = <AppShell section={guardSection(route.section, selectedVault(s)?.hasGuardianKey ?? false)} />;
+  else if (route.kind === 'evidence')
+    page = (
+      <div className="paper-page judges-page">
+        <ShellTop />
+        <Judges />
+      </div>
+    );
+  else if (route.kind === 'notFound')
+    page = (
+      <div className="app-shell app-shell-locked">
+        <ShellTop />
+        <main className="app-main app-main-gate">
+          <div className="app-card">
+            <h2 className="app-card-title">Nothing here</h2>
+            <p className="app-muted">
+              <Link to="/app">Go to your vault</Link>
+            </p>
+          </div>
+        </main>
+      </div>
+    );
   return (
-    <main className="setup-main">
-      <p className="muted-line">
-        Nothing here. <Link to="/">Back to the overview</Link>
-      </p>
-    </main>
+    <>
+      {page}
+      <Toasts />
+    </>
   );
 }

@@ -16,6 +16,12 @@ export function navigate(to: string): void {
   window.dispatchEvent(new PopStateEvent('popstate'));
 }
 
+/** Like navigate, without a history entry: for redirects, so Back does not bounce. */
+export function redirect(to: string): void {
+  window.history.replaceState(null, '', to);
+  window.dispatchEvent(new PopStateEvent('popstate'));
+}
+
 export function Link({
   to,
   children,
