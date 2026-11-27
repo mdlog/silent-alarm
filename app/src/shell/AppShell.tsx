@@ -13,6 +13,7 @@ import { VaultPicker } from './VaultPicker';
 import { ActivitySection } from '../sections/Activity';
 import { DepositSection } from '../sections/Deposit';
 import { GuardianSection } from '../sections/Guardian';
+import { NewVaultSection } from '../sections/NewVault';
 import { OverviewSection } from '../sections/Overview';
 import { SettingsSection } from '../sections/Settings';
 import { WithdrawSection } from '../sections/Withdraw';
@@ -37,15 +38,6 @@ const ICON: Record<Section, ReactElement> = {
   new: <Plus size={17} />,
 };
 
-function Placeholder({ section }: { section: Section }) {
-  return (
-    <div className="app-card">
-      <h2 className="app-card-title">{SECTION_LABEL[section]}</h2>
-      <p className="app-muted">Coming in the next step.</p>
-    </div>
-  );
-}
-
 /** One renderer per section. Sections without a vault show NoVault themselves. */
 export const SECTIONS: Record<Section, () => ReactElement> = {
   overview: () => <OverviewSection />,
@@ -54,7 +46,7 @@ export const SECTIONS: Record<Section, () => ReactElement> = {
   activity: () => <ActivitySection />,
   guardian: () => <GuardianSection />,
   settings: () => <SettingsSection />,
-  new: () => <Placeholder section="new" />,
+  new: () => <NewVaultSection />,
 };
 
 /** Guardian signals for this browser, from every loaded vault. */

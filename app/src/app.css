@@ -929,6 +929,158 @@
   opacity: 0.7;
 }
 
+/* ---- new vault wizard ---- */
+.app-stepper {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.app-stepper button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px 7px 7px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--app-surface);
+  color: var(--app-muted);
+  font: 500 14px var(--app-sans);
+  cursor: pointer;
+}
+.app-stepper button:disabled {
+  cursor: default;
+}
+.app-stepper .is-current button {
+  border-color: #222722;
+  color: var(--ink);
+}
+.app-stepper .is-done button {
+  color: #3b3f37;
+}
+.app-stepper-n {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #e3e2da;
+  color: #3b3f37;
+  font-size: 12px;
+}
+.app-stepper .is-current .app-stepper-n {
+  background: #222722;
+  color: #f7f6ef;
+}
+.app-stepper .is-done .app-stepper-n {
+  background: var(--olive-pale);
+  color: var(--app-ok);
+}
+.app-wizard-card {
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.app-wizard-card .app-card-title,
+.app-wizard-card .app-card-head {
+  margin: 0;
+}
+.app-sub-title {
+  margin: 6px 0 0;
+  font: 600 15px var(--app-sans);
+}
+.app-wizard-card .pin-card-grid {
+  margin: 0;
+}
+.app-wizard-end {
+  justify-content: flex-end;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.app-wizard-alt {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.app-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.app-field > span,
+.app-field > legend {
+  padding: 0;
+  font-size: 14px;
+  color: #3b3f37;
+}
+.app-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.app-mono {
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.app-choice-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.app-choice-row button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid #c9c7be;
+  border-radius: 7px;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--app-sans);
+  text-align: left;
+  cursor: pointer;
+}
+.app-choice-row button strong {
+  font-size: 16px;
+}
+.app-choice-row button small {
+  font-size: 13px;
+  color: var(--app-muted);
+}
+.app-choice-row button.is-on {
+  border-color: #222722;
+  box-shadow: inset 0 0 0 1px #222722;
+  background: var(--olive-pale);
+}
+.app-file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: #3b3f37;
+}
+.app-file input {
+  font: 13px var(--app-sans);
+}
+.app-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #3f5a37;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
 /* ---- phones ---- */
 @media (max-width: 720px) {
   .app-shell {
@@ -976,6 +1128,20 @@
   }
   .app-alert {
     flex-wrap: wrap;
+  }
+  .app-field-row,
+  .app-choice-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app-wizard-card .pin-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .app-wizard-end {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .app-wizard-end .app-btn {
+    justify-content: center;
   }
   .app-tabbar {
     position: fixed;
