@@ -32,6 +32,7 @@ import { type VaultPrivateState, witnesses } from '@contract/witnesses';
 import { type OwnerBundle, encodeBundle } from '../lib/bundle';
 import { errorMessage } from '../lib/format';
 import { walletDropped } from '../store';
+import { VaultNotOpenYet } from './errors';
 import { chainLead } from './guardian';
 import { retryWhileNotFound, waitForContractState } from './indexer';
 import { KEY_STORE_DB } from './keystore';
@@ -237,10 +238,15 @@ export async function deployVault(
   const tx = (deployed as { deployTxData: { public: { contractAddress: string; txHash?: string; txId?: string; blockHeight?: number } } }).deployTxData
     .public;
   const address = tx.contractAddress;
+  const txHash = tx.txHash ?? tx.txId;
   saveVault(ctx.session, { address, name: input.name, roles: ['owner'] });
   // The deploy is final, but the wallet's indexer can lag it; every step after this reads the state.
-  await waitForContractState((a) => ctx.providers.publicDataProvider.queryContractState(a), address);
-  return { address, txHash: tx.txHash ?? tx.txId, block: tx.blockHeight };
+  try {
+    await waitForContractState((a) => ctx.providers.publicDataProvider.queryContractState(a), address);
+  } catch (x) {
+    throw new VaultNotOpenYet(address, errorMessage(x), txHash, tx.blockHeight);
+  }
+  return { address, txHash, block: tx.blockHeight };
 }
 
 /** Guardian: take this browser's stashed key into the vault's encrypted store. */

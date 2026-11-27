@@ -12,7 +12,8 @@ export function GuardianSection() {
     <>
       <PageHead title="Guardian" sub={`${vault.name}. Your key reads every withdrawal's flag; on chain they all look the same.`} />
       <div className="app-guardian">
-        <GuardianConsole vault={vault} />
+        {/* A new console per vault: nothing from one vault shows under another. */}
+        <GuardianConsole key={vault.id} vault={vault} />
       </div>
     </>
   );

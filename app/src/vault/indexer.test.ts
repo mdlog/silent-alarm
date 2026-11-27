@@ -48,7 +48,7 @@ describe('waitForContractState', () => {
     );
 
     await expect(waiting).rejects.toThrow(`Vault ${ADDR} is deployed`);
-    await expect(waiting).rejects.toThrow(/Owner page/);
+    await expect(waiting).rejects.toThrow(/Open it by address/);
     expect(clock.now()).toBeLessThanOrEqual(10_000);
     expect(calls).toBe(6); // t = 0, 2, 4, 6, 8, 10 s
   });

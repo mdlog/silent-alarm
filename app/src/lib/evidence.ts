@@ -24,6 +24,11 @@ export function evidenceTxs(vaultName: string, vaultId: string, newestFirst: TxE
       outcome: e.ok ? 'confirmed' : 'rejected-at-proving',
       message: e.message,
       // A refusal never reached the chain, so it has nothing to link to.
-      explorerUrl: explorer && e.txHash ? `${explorer}/tx/${e.txHash}` : '',
+      explorerUrl: explorerTxUrl(explorer, e.txHash) ?? '',
     }));
+}
+
+/** A transaction's page on the explorer, or null without an explorer or a hash. */
+export function explorerTxUrl(explorer: string | null, txHash: string | undefined): string | null {
+  return explorer && txHash ? `${explorer}/tx/${txHash}` : null;
 }

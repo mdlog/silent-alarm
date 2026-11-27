@@ -41,6 +41,8 @@ interface State {
   stages: Record<string, CallStage>;
   toasts: Toast[];
   pendingGuardian: PendingGuardian | null;
+  /** Fresh PINs from a re-arm, per vault, until the guardian has told the owner. Memory only. */
+  rearmed: Record<string, FreshPins>;
   wallet: WalletSession | null;
   /** Opaque chain context (lazy module). */
   chainCtx: unknown;
@@ -75,6 +77,7 @@ let state: State = {
     const p = v as { name?: unknown; bundleText?: unknown };
     return typeof p?.name === 'string' && typeof p.bundleText === 'string' ? { name: p.name, bundleText: p.bundleText, pins: null } : null;
   }),
+  rearmed: {},
   wallet: null,
   chainCtx: null,
   walletUi: { open: false, step: 'idle', error: null },
@@ -131,6 +134,18 @@ export function walletDropped(e: unknown): boolean {
   set({ wallet: null, chainCtx: null, chain: [], walletUi: { open: false, step: 'idle', error: null } });
   toast('fail', `${name} disconnected`, `${errorMessage(e)} Connect ${name} again; your vaults reload after you unlock.`, 10000);
   return true;
+}
+
+export interface FreshPins {
+  normal: string;
+  duress: string[];
+  /** The owner's new slot bundle, when this browser made it. */
+  bundle?: string | null;
+}
+
+export function setRearmed(vaultId: string, p: FreshPins | null) {
+  const { [vaultId]: _gone, ...rest } = state.rearmed;
+  set({ rearmed: p ? { ...rest, [vaultId]: p } : rest });
 }
 
 export function setPendingGuardian(p: PendingGuardian | null) {

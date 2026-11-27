@@ -931,6 +931,11 @@
 .app-main .rearm-button:disabled {
   opacity: 0.7;
 }
+.app-main .event-tx {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
 
 /* ---- new vault wizard ---- */
 .app-stepper {

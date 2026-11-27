@@ -1,6 +1,6 @@
 // Overview: what to do next for the selected vault, open alarms (only where this
 // browser holds the guardian key), the three numbers that matter, and the withdrawals.
-import { AlertTriangle, ArrowDownToLine, ArrowRight, ArrowUpRight, Check, Circle } from 'lucide-react';
+import { AlertTriangle, ArrowDownToLine, ArrowRight, ArrowUpRight, Check, Circle, KeyRound } from 'lucide-react';
 import { AlarmCard, useGuardian } from '../components/GuardianConsole';
 import { OwnerActivity } from '../components/OwnerApp';
 import { fmtDelay, fmtNight } from '../lib/format';
@@ -154,10 +154,23 @@ function SetupCard({ vault, view }: { vault: VaultClient; view: VaultView }) {
  * the Guardian section, where the fresh PINs a re-arm returns are shown.
  */
 function GuardianAlerts({ vault }: { vault: VaultClient }) {
+  const s = useStore();
   const g = useGuardian(vault);
   if (!g.view) return null;
   return (
     <>
+      {s.rearmed[vault.id] && (
+        <div className="app-card app-alert" role="status">
+          <KeyRound size={18} />
+          <div>
+            <strong>Fresh PINs are waiting for the owner.</strong>
+            <p className="app-muted">Tell them the four new PINs in person, then press "I told them" in the Guardian section.</p>
+          </div>
+          <Link to="/app/guardian" className="app-btn">
+            Show PINs <ArrowRight size={15} />
+          </Link>
+        </div>
+      )}
       {g.alarms.map((r) => (
         <AlarmCard key={String(r.p.id)} row={r} now={g.now} delay={g.view!.delay} vault={vault} disabled={!!g.stage} onClaw={g.run} />
       ))}

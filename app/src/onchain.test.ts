@@ -3,7 +3,7 @@
 // the call log that becomes judges/onchain.json.
 import { makeVaultSetup, publicKey, sampleScalar } from '@silent-alarm/crypto';
 import { bundleFitsVault, decodeBundle, encodeBundle } from './lib/bundle';
-import { evidenceTxs } from './lib/evidence';
+import { evidenceTxs, explorerTxUrl } from './lib/evidence';
 import { dustPercent } from './lib/format';
 import { chainLead } from './vault/guardian';
 import { proofServerUrl } from './vault/prover';
@@ -130,6 +130,11 @@ describe('the evidence export (judges/onchain.json)', () => {
 });
 
 describe('explorer', () => {
+  it('links a transaction hash in the call log, and nothing without one or without an explorer', () => {
+    expect(explorerTxUrl('https://preview.midnightexplorer.com', 'ab12')).toBe('https://preview.midnightexplorer.com/tx/ab12');
+    expect(explorerTxUrl(null, 'ab12')).toBeNull();
+    expect(explorerTxUrl('https://preview.midnightexplorer.com', undefined)).toBeNull();
+  });
   it('is known for Preview only', () => {
     expect(explorerFor('preview')).toBe('https://preview.midnightexplorer.com');
     expect(explorerFor('preprod')).toBeNull();

@@ -1,14 +1,15 @@
 // New vault: guardian key and PINs (or the guardian's bundle), policy, deploy and fund,
 // activate. One browser can do all four; with two, the guardian stops after step 1 and
 // the owner starts from the guardian's bundle.
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, KeyRound } from 'lucide-react';
 import { PinCard } from '../components/GuardianConsole';
 import { decodeBundle } from '../lib/bundle';
 import { bigHex, errorMessage, fmtDelay, fmtNight, shortHex } from '../lib/format';
 import { navigate } from '../router';
-import { deployFromPolicy, generateGuardianKey, parsePolicy, type PolicyInput } from '../shell/actions';
+import { deployFromPolicy, deployInFlight, generateGuardianKey, openByAddress, parsePolicy, type PolicyInput } from '../shell/actions';
 import { act, setPendingGuardian, toast, useStore } from '../store';
+import { VaultNotOpenYet } from '../vault/errors';
 import type { VaultClient } from '../vault/types';
 import { CHAIN_LABEL, DEFAULT_NETWORK } from '../vault/wallet';
 import { BundleBox, CopyButton, PageHead } from './common';
@@ -25,9 +26,12 @@ const DELAYS = [
 
 export function NewVaultSection() {
   const s = useStore();
-  const [step, setStep] = useState<Step>('key');
+  const deploying = !!deployInFlight();
+  // Back on this page while a deploy runs: follow it rather than start over.
+  const [step, setStep] = useState<Step>(() => (deployInFlight() ? 'deploy' : 'key'));
   const [imported, setImported] = useState<string | null>(null);
   const [vault, setVault] = useState<VaultClient | null>(null);
+  const [stuck, setStuck] = useState<VaultNotOpenYet | null>(null);
   const [policy, setPolicy] = useState<PolicyInput>({
     name: s.pendingGuardian?.name ?? 'My vault',
     bundleText: '',
@@ -38,8 +42,8 @@ export function NewVaultSection() {
   });
   const bundleText = imported ?? s.pendingGuardian?.bundleText ?? '';
   const at = WIZARD_STEPS.indexOf(step);
-  // Once deployed there is no going back: an earlier step would deploy a second vault.
-  const canOpen = (i: number) => (vault ? WIZARD_STEPS[i] === 'activate' : i < at);
+  // While a deploy runs, and once one is final, an earlier step would deploy a second vault.
+  const canOpen = (i: number) => (vault ? WIZARD_STEPS[i] === 'activate' : deploying || stuck ? false : i < at);
 
   return (
     <>
@@ -77,16 +81,27 @@ export function NewVaultSection() {
           onNext={() => setStep('deploy')}
         />
       )}
-      {step === 'deploy' && (
-        <DeployStep
-          policy={{ ...policy, bundleText: policy.bundleText || bundleText }}
-          onBack={() => setStep('policy')}
-          onDeployed={(v) => {
-            setVault(v);
-            setStep('activate');
-          }}
-        />
-      )}
+      {step === 'deploy' &&
+        (stuck ? (
+          <NotOpenYet
+            stuck={stuck}
+            onOpened={(v) => {
+              setVault(v);
+              setStuck(null);
+              setStep('activate');
+            }}
+          />
+        ) : (
+          <DeployStep
+            policy={{ ...policy, bundleText: policy.bundleText || bundleText }}
+            onBack={() => setStep('policy')}
+            onDeployed={(v) => {
+              setVault(v);
+              setStep('activate');
+            }}
+            onStuck={setStuck}
+          />
+        ))}
       {step === 'activate' && vault && <ActivateStep vault={vault} />}
     </>
   );
@@ -333,10 +348,43 @@ function PolicyStep({ policy, onChange, onBack, onNext }: { policy: PolicyInput;
   );
 }
 
-function DeployStep({ policy, onBack, onDeployed }: { policy: PolicyInput; onBack: () => void; onDeployed: (v: VaultClient) => void }) {
-  const [progress, setProgress] = useState<string | null>(null);
+function DeployStep({
+  policy,
+  onBack,
+  onDeployed,
+  onStuck,
+}: {
+  policy: PolicyInput;
+  onBack: () => void;
+  onDeployed: (v: VaultClient) => void;
+  onStuck: (x: VaultNotOpenYet) => void;
+}) {
+  useStore(); // re-render as the running deploy reports its progress
+  const flight = deployInFlight();
   const [err, setErr] = useState<string | null>(null);
-  const running = useRef(false);
+  const mounted = useRef(false);
+  const followed = useRef<Promise<VaultClient> | null>(null);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
+  // Follow the running deploy, also one started before this step was mounted.
+  useEffect(() => {
+    if (!flight || followed.current === flight.promise) return;
+    followed.current = flight.promise;
+    flight.promise.then(
+      (v) => {
+        if (mounted.current) onDeployed(v);
+      },
+      (x: unknown) => {
+        if (!mounted.current) return;
+        if (x instanceof VaultNotOpenYet) onStuck(x);
+        else setErr(errorMessage(x));
+      },
+    );
+  }, [flight, onDeployed, onStuck]);
   let summary: ReturnType<typeof parsePolicy> | null = null;
   try {
     summary = parsePolicy(policy);
@@ -379,36 +427,71 @@ function DeployStep({ policy, onBack, onDeployed }: { policy: PolicyInput; onBac
         </p>
       )}
       <div className="app-actions app-wizard-end">
-        <button type="button" className="app-btn" disabled={!!progress} onClick={onBack}>
+        <button type="button" className="app-btn" disabled={!!flight} onClick={onBack}>
           <ArrowLeft size={15} /> Back
         </button>
         <button
           type="button"
           className="app-btn app-btn-primary"
-          disabled={!!progress || !summary}
-          onClick={async () => {
-            // A second click before React re-renders must not start a second deploy.
-            if (running.current) return;
-            running.current = true;
+          disabled={!!flight || !summary}
+          onClick={() => {
             setErr(null);
-            setProgress('Starting…');
-            try {
-              const v = await deployFromPolicy(policy, setProgress);
-              toast('ok', 'Vault deployed', v.name);
-              onDeployed(v);
-            } catch (x) {
-              setErr(errorMessage(x));
-            } finally {
-              running.current = false;
-              setProgress(null);
-            }
+            // The effect above follows it; deployFromPolicy refuses a second one while this runs.
+            deployFromPolicy(policy).catch(() => {});
           }}
         >
-          {progress ?? (
+          {flight ? (
+            (flight.progress ?? 'Working…')
+          ) : (
             <>
               Deploy the vault <ArrowRight size={15} />
             </>
           )}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/** The deploy is final but the vault did not open (the indexer lags): offer to open it, never to deploy again. */
+function NotOpenYet({ stuck, onOpened }: { stuck: VaultNotOpenYet; onOpened: (v: VaultClient) => void }) {
+  const [opening, setOpening] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  return (
+    <div className="app-card app-wizard-card">
+      <h2 className="app-card-title">Vault deployed, not open yet</h2>
+      <p className="app-muted">
+        The deploy is final on chain, but the vault could not be opened yet, usually because the indexer is a little behind. Do not deploy again: open
+        this one in a minute. If you asked for a first deposit, check the balance once it is open.
+      </p>
+      <div className="app-address-row">
+        <code className="app-address">{stuck.address}</code>
+        <CopyButton text={stuck.address} />
+      </div>
+      <p className="app-muted">{stuck.message}</p>
+      {err && (
+        <p className="app-error" role="alert">
+          {err}
+        </p>
+      )}
+      <div className="app-actions app-wizard-end">
+        <button
+          type="button"
+          className="app-btn app-btn-primary"
+          disabled={opening}
+          onClick={async () => {
+            setOpening(true);
+            setErr(null);
+            try {
+              onOpened(await openByAddress(stuck.address));
+            } catch (x) {
+              setErr(errorMessage(x));
+            } finally {
+              setOpening(false);
+            }
+          }}
+        >
+          {opening ? 'Opening…' : 'Open it'} <ArrowRight size={15} />
         </button>
       </div>
     </div>

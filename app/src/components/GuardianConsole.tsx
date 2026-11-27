@@ -3,8 +3,9 @@
 // guardian act early ("victim is safe"), sweep tainted withdrawals and re-arm.
 import { useState } from 'react';
 import { AlertTriangle, ArrowRight, Download, ExternalLink, KeyRound, X } from 'lucide-react';
-import { act, busy, toast, useStore } from '../store';
-import { evidenceTxs } from '../lib/evidence';
+import { act, busy, setRearmed, toast, useStore } from '../store';
+import { evidenceTxs, explorerTxUrl } from '../lib/evidence';
+import { rearmVault } from '../shell/actions';
 import { fmtClock, fmtCountdown, fmtDelay, fmtNight, hex, shortHex } from '../lib/format';
 import { classify, openAlarms, sweepable, type Row } from '../vault/guardian';
 import type { Circuit, TxEvent, VaultClient, VaultView } from '../vault/types';
@@ -65,8 +66,10 @@ export type GuardianState = ReturnType<typeof useGuardian>;
 export const STATUS_LABEL = { off: 'Not activated', frozen: 'Frozen', armed: 'Armed' } as const;
 
 export function GuardianConsole({ vault }: { vault: VaultClient }) {
+  const s = useStore();
   const g = useGuardian(vault);
-  const [newPins, setNewPins] = useState<{ normal: string; duress: string[]; bundle?: string | null } | null>(null);
+  // Kept in the store, so the PINs survive leaving this section while the re-arm proves.
+  const newPins = s.rearmed[vault.id] ?? null;
   const { view, now, rows, alarms, run, recovered, status, stage } = g;
   if (!view) return <p className="console-loading">Loading vault…</p>;
   const inWindow = view.pending.filter((p) => p.phase === 'pending').length;
@@ -111,7 +114,7 @@ export function GuardianConsole({ vault }: { vault: VaultClient }) {
         <AlarmCard key={String(r.p.id)} row={r} now={now} delay={view.delay} vault={vault} disabled={!!stage} onClaw={run} />
       ))}
 
-      <FrozenBanner vault={vault} g={g} onRearmed={setNewPins} />
+      <FrozenBanner vault={vault} g={g} />
 
       {newPins && (
         <div className="rearm-pins">
@@ -120,7 +123,7 @@ export function GuardianConsole({ vault }: { vault: VaultClient }) {
               <span className="section-label">TELL THE OWNER, IN PERSON</span>
               <h3>Fresh PINs</h3>
             </div>
-            <button className="export-button" onClick={() => setNewPins(null)}>
+            <button className="export-button" onClick={() => setRearmed(vault.id, null)}>
               I told them
             </button>
           </div>
@@ -236,15 +239,7 @@ export function GuardianBanners({ vault, g }: { vault: VaultClient; g: GuardianS
   );
 }
 
-export function FrozenBanner({
-  vault,
-  g,
-  onRearmed,
-}: {
-  vault: VaultClient;
-  g: GuardianState;
-  onRearmed?: (p: { normal: string; duress: string[]; bundle?: string | null }) => void;
-}) {
+export function FrozenBanner({ vault, g }: { vault: VaultClient; g: GuardianState }) {
   if (!g.view?.frozen) return null;
   const { tainted, stage, run, view } = g;
   return (
@@ -274,16 +269,7 @@ export function FrozenBanner({
           className="rearm-button"
           disabled={!!stage || view.outstanding > 0n}
           title={view.outstanding > 0n ? 'Settle every pending withdrawal first' : undefined}
-          onClick={async () => {
-            let fresh: Awaited<ReturnType<VaultClient['rearm']>> | null = null;
-            const e = await act(vault, 'rearm', async () => {
-              fresh = await vault.rearm();
-              return fresh.event;
-            });
-            report(e, 'Vault re-armed');
-            const pins = (fresh as Awaited<ReturnType<VaultClient['rearm']>> | null)?.pins;
-            if (e.ok && pins && onRearmed) onRearmed({ ...pins, bundle: (await import('../vault/chain')).lastRearmBundle });
-          }}
+          onClick={async () => report(await rearmVault(vault), 'Vault re-armed')}
         >
           Re-arm with fresh PINs
         </Button>
@@ -453,13 +439,26 @@ export function EventLog({ vault }: { vault: VaultClient }) {
             <span>
               <b className="event-circuit">{e.circuit}</b> {e.ok ? e.message : `rejected: ${e.message}`}
             </span>
-            <code>{e.txHash ? shortHex(e.txHash, 8, 6) : e.ms < 1000 ? `${Math.round(e.ms)} ms` : `${(e.ms / 1000).toFixed(1)} s`}</code>
+            <TxRef e={e} />
           </div>
         ))}
         {!list.length && <div className="event-row event-empty">No calls from this browser yet.</div>}
       </div>
     </section>
   );
+}
+
+/** A call's transaction hash, linked to the explorer when there is one, or how long the call took. */
+function TxRef({ e }: { e: TxEvent }) {
+  const url = explorerTxUrl(explorerFor(DEFAULT_NETWORK), e.txHash);
+  if (url && e.txHash)
+    return (
+      <a className="event-tx" href={url} target="_blank" rel="noreferrer" title="Open in Midnight Explorer">
+        <code>{shortHex(e.txHash, 8, 6)}</code>
+        <ExternalLink size={12} />
+      </a>
+    );
+  return <code>{e.txHash ? shortHex(e.txHash, 8, 6) : e.ms < 1000 ? `${Math.round(e.ms)} ms` : `${(e.ms / 1000).toFixed(1)} s`}</code>;
 }
 
 export function PinCard({ pin, kind, index }: { pin: string; kind: 'normal' | 'duress'; index: number }) {

@@ -29,7 +29,7 @@ export async function waitForContractState<T>(
     if (waited >= timeoutMs) {
       throw new Error(
         `Vault ${address} is deployed, but the indexer has not shown it after ${Math.round(waited / 1000)} s. ` +
-          'Open it from the Owner page in a minute.',
+          'Open it by address in a minute.',
       );
     }
     await sleep(Math.min(intervalMs, timeoutMs - waited));
