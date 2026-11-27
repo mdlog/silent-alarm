@@ -12,6 +12,7 @@ import { sectionPath, type Section } from './routes';
 import { VaultPicker } from './VaultPicker';
 import { ActivitySection } from '../sections/Activity';
 import { DepositSection } from '../sections/Deposit';
+import { OverviewSection } from '../sections/Overview';
 import { SettingsSection } from '../sections/Settings';
 import { WithdrawSection } from '../sections/Withdraw';
 
@@ -46,7 +47,7 @@ function Placeholder({ section }: { section: Section }) {
 
 /** One renderer per section. Sections without a vault show NoVault themselves. */
 export const SECTIONS: Record<Section, () => ReactElement> = {
-  overview: () => <Placeholder section="overview" />,
+  overview: () => <OverviewSection />,
   withdraw: () => <WithdrawSection />,
   deposit: () => <DepositSection />,
   activity: () => <ActivitySection />,

@@ -170,6 +170,11 @@
   text-transform: uppercase;
   color: var(--app-muted);
 }
+.app-main a:not(.app-btn):not(.app-nav-link):not(.app-tab) {
+  color: #3f5a37;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 .app-error {
   margin: 10px 0 0;
   padding: 10px 12px;
@@ -544,6 +549,92 @@
   background: #9a7b3f;
 }
 
+/* ---- overview ---- */
+.app-checklist {
+  list-style: none;
+  margin: 10px 0 14px;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+}
+.app-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #3b3f37;
+}
+.app-checklist li svg {
+  color: #a3a69b;
+}
+.app-checklist li.is-done {
+  color: var(--app-muted);
+}
+.app-checklist li.is-done svg {
+  color: var(--app-ok);
+}
+.app-next {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.app-address-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.app-waiting {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.app-waiting .app-card-head {
+  margin-bottom: 0;
+}
+.app-steps-text {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 5px;
+  color: #3b3f37;
+}
+.app-bundle {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.app-bundle-text {
+  width: 100%;
+  min-height: 92px;
+  resize: vertical;
+  padding: 10px 12px;
+  border: 1px solid #c9c7be;
+  border-radius: 7px;
+  background: #fff;
+  color: #3b3f37;
+  font: 12px/1.5 var(--mono);
+}
+.app-alert {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-color: #e2b8b3;
+  background: #fbf1ef;
+}
+.app-alert > svg {
+  flex-shrink: 0;
+  color: var(--red-ink);
+}
+.app-alert > div {
+  flex: 1;
+}
+.app-alert strong {
+  color: #7d1d16;
+}
+
 /* ---- phones ---- */
 @media (max-width: 720px) {
   .app-shell {
@@ -587,6 +678,9 @@
     gap: 4px;
   }
   .app-facts-address {
+    flex-wrap: wrap;
+  }
+  .app-alert {
     flex-wrap: wrap;
   }
   .app-tabbar {

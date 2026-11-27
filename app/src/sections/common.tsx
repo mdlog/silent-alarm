@@ -1,7 +1,7 @@
 // Small pieces every dashboard section uses.
 import type { ReactNode } from 'react';
-import { useState } from 'react';
-import { Check, Copy, Plus } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { Check, Copy, Download, Plus } from 'lucide-react';
 import { navigate } from '../router';
 import { OpenByAddress } from '../shell/VaultPicker';
 import { toast } from '../store';
@@ -70,6 +70,22 @@ export function NoVault() {
         </button>
       </div>
       <OpenByAddress />
+    </div>
+  );
+}
+
+/** The owner slot bundle (no secrets): read-only text, Copy, and Download as a file. */
+export function BundleBox({ text }: { text: string }) {
+  const href = useMemo(() => URL.createObjectURL(new Blob([text], { type: 'application/json' })), [text]);
+  return (
+    <div className="app-bundle">
+      <textarea className="app-bundle-text" readOnly value={text} aria-label="Owner slot bundle" />
+      <div className="app-actions">
+        <CopyButton text={text} label="Copy bundle" />
+        <a className="app-btn" download="silent-alarm-owner-bundle.json" href={href}>
+          <Download size={14} /> Download
+        </a>
+      </div>
     </div>
   );
 }
