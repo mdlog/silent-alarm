@@ -1,0 +1,240 @@
+// Silent Alarm vault — the invisible duress signal for time-locked vaults.
+//
+// Every withdrawal carries an ElGamal flag on Jubjub, encrypted to the guardian
+// and re-randomised in-circuit, so a duress withdrawal is indistinguishable from
+// a normal one on chain. During the time-lock the guardian can prove the flag
+// decrypts to DURESS and claw the withdrawal back to the owner's recovery address.
+//
+// Defences (PRD §4, critique M1–M3):
+//   - taint-freeze: one proven DURESS flag freezes the vault; every pending
+//     withdrawal created inside the attack window (unlockAt >= taintFrom) can be
+//     swept to `recovery` without decryption, and cannot be finalised. Forcing
+//     two PINs therefore yields nothing (split attack).
+//   - cap: outstanding (pending, not yet settled) value never exceeds `cap`.
+//   - the time-lock `delay` is a ledger constant. `unlockAt` must lie in
+//     [blockTime + delay, blockTime + delay + maxSkew()]: a back-dated hint cannot
+//     shorten the clawback window, and a far-future one cannot move taintFrom
+//     past the attacker's other withdrawals (unlockAt - delay ~ creation time).
+//   - withdraw is refused until the guardian has proven it holds the key
+//     (constructJubjubPoint does not check the curve).
+//   - `recovery` is immutable: changing it means a new vault (rotation was cut).
+//
+// GOTCHA (compactc 0.36.1): persistentCommit / persistentHash over a struct that
+// contains JubjubPoint type-checks but crashes ZKIR keygen. Commit over the
+// Field coordinates instead (see slotOf).
+pragma language_version 0.28;
+
+import CompactStandardLibrary;
+
+export enum Phase { pending, done, clawed, swept }
+
+export struct Ct { c1: JubjubPoint, c2: JubjubPoint }
+
+export struct Pending {
+    dest: UserAddress,
+    amount: Uint<128>,
+    flag: Ct,
+    unlockAt: Uint<64>,
+    phase: Phase,
+}
+
+// Set once in the constructor.
+export ledger ownerTag: Bytes<32>;
+export ledger guardianPk: JubjubPoint;
+export ledger recovery: UserAddress;
+export ledger delay: Uint<64>;
+export ledger cap: Uint<128>;
+// Mutable state.
+export ledger slotCommit: Vector<4, Bytes<32>>;
+export ledger guardianReady: Boolean;
+export ledger vaultBalance: Uint<128>;
+export ledger outstanding: Uint<128>;
+export ledger frozen: Boolean;
+export ledger taintFrom: Uint<64>;
+export ledger pending: Map<Uint<64>, Pending>;
+export ledger nextId: Counter;
+
+// Owner device.
+witness ownerSecret(): Bytes<32>;
+witness rerand(): JubjubScalar;
+witness templateCt(): Ct;
+witness slotSalt(): Bytes<32>;
+witness pin(): Bytes<32>;
+// Guardian device.
+witness guardianSk(): JubjubScalar;
+
+constructor(
+    tag: Bytes<32>,
+    commits: Vector<4, Bytes<32>>,
+    gpk: JubjubPoint,
+    recoveryAddr: UserAddress,
+    delaySecs: Uint<64>,
+    capAmount: Uint<128>
+) {
+    assert(delaySecs > 0, "delay must be positive");
+    assert(capAmount > 0, "cap must be positive");
+    ownerTag = disclose(tag);
+    slotCommit = disclose(commits);
+    guardianPk = disclose(gpk);
+    recovery = disclose(recoveryAddr);
+    delay = disclose(delaySecs);
+    cap = disclose(capAmount);
+    guardianReady = false;
+    vaultBalance = 0;
+    outstanding = 0;
+    frozen = false;
+    taintFrom = 0;
+}
+
+// ---- helpers ----
+
+export pure circuit ownerTagOf(secret: Bytes<32>): Bytes<32> {
+    return persistentHash<Vector<2, Bytes<32>>>([pad(32, "silent-alarm:owner:v1"), secret]);
+}
+
+// How far ahead of the minimum an unlock time may be: room for building,
+// proving and inclusion latency, and no more.
+export pure circuit maxSkew(): Uint<64> {
+    return 600;
+}
+
+circuit pointEq(a: JubjubPoint, b: JubjubPoint): Boolean {
+    return jubjubPointX(a) == jubjubPointX(b) && jubjubPointY(a) == jubjubPointY(b);
+}
+
+// Fixed, domain-separated flag point; nobody knows its discrete log.
+circuit duressPoint(): JubjubPoint {
+    return hashToCurve<Bytes<32>>(pad(32, "silent-alarm:flag:duress:v1"));
+}
+
+// Commitment that binds a PIN (+ salt) to its own encrypted template.
+circuit slotOf(t: Ct): Bytes<32> {
+    return persistentCommit<Vector<4, Field>>(
+        [jubjubPointX(t.c1), jubjubPointY(t.c1), jubjubPointX(t.c2), jubjubPointY(t.c2)],
+        persistentHash<Vector<2, Bytes<32>>>([pin(), slotSalt()]));
+}
+
+circuit assertGuardian(): [] {
+    assert(pointEq(ecMulGenerator(guardianSk()), guardianPk), "not guardian");
+}
+
+circuit assertOwner(): [] {
+    assert(ownerTagOf(ownerSecret()) == ownerTag, "not owner");
+}
+
+// Look up a withdrawal that is still pending.
+circuit openPending(id: Uint<64>): Pending {
+    assert(pending.member(id), "no such withdrawal");
+    const p = pending.lookup(id);
+    assert(p.phase == Phase.pending, "withdrawal already settled");
+    return p;
+}
+
+// Settle a pending withdrawal: mark its phase, release it from the books and pay `to`.
+circuit settle(id: Uint<64>, p: Pending, phase: Phase, to: UserAddress): [] {
+    pending.insert(id, Pending { dest: p.dest, amount: p.amount, flag: p.flag, unlockAt: p.unlockAt, phase: phase });
+    outstanding = (outstanding - p.amount) as Uint<128>;
+    vaultBalance = (vaultBalance - p.amount) as Uint<128>;
+    sendUnshielded(nativeToken(), p.amount, right<ContractAddress, UserAddress>(to));
+}
+
+// ---- circuits ----
+
+// The guardian proves it knows sk for the registered key.
+export circuit registerGuardian(): [] {
+    assertGuardian();
+    guardianReady = true;
+}
+
+export circuit deposit(amount: Uint<128>): [] {
+    const a = disclose(amount);
+    assert(a > 0, "amount must be positive");
+    receiveUnshielded(nativeToken(), a);
+    vaultBalance = (vaultBalance + a) as Uint<128>;
+}
+
+// One circuit for normal and duress withdrawals: same public shape either way.
+export circuit withdraw(dest: UserAddress, amount: Uint<128>, unlockAt: Uint<64>): [] {
+    assert(guardianReady, "guardian not registered");
+    assert(!frozen, "vault frozen");
+    assertOwner();
+    const t = templateCt();
+    const c = slotOf(t);
+    // Read the four commitments ONCE, then compare against the local copy. Indexing the ledger
+    // field inside the OR chain made each operand its own ledger read, and the chain stops at
+    // the first match: the public transcript grew with the slot position (60 + 3 * slot ops), a
+    // perfect duress detector against the vault's own history. Found by the M-2 harness.
+    // An OR chain, not an index, because a witness-derived index is not allowed.
+    const slots = slotCommit;
+    assert(c == slots[0] || c == slots[1] || c == slots[2] || c == slots[3], "wrong PIN");
+    const a = disclose(amount);
+    assert(a > 0, "amount must be positive");
+    assert(outstanding + a <= cap, "over the outstanding cap");
+    assert(outstanding + a <= vaultBalance, "insufficient vault balance");
+    const u = disclose(unlockAt);
+    assert(u >= delay, "unlockAt too small");
+    const start = (u - delay) as Uint<64>;
+    assert(blockTimeLte(start), "unlockAt sooner than the delay");
+    // start <= blockTime + maxSkew, i.e. unlockAt is not pushed into the future.
+    assert(start < maxSkew() || blockTimeGte((start - maxSkew()) as Uint<64>), "unlockAt too far ahead");
+    const r = rerand();
+    const fresh = Ct {
+        c1: ecAdd(t.c1, ecMulGenerator(r)),
+        c2: ecAdd(t.c2, ecMul(guardianPk, r))
+    };
+    const id = nextId.read();
+    pending.insert(disclose(id), Pending {
+        dest: disclose(dest),
+        amount: a,
+        flag: disclose(fresh),
+        unlockAt: u,
+        phase: Phase.pending
+    });
+    outstanding = (outstanding + a) as Uint<128>;
+    nextId.increment(1);
+}
+
+// Guardian proves the flag decrypts to DURESS: D + sk*c1 == c2.
+// Freezes the vault and pays the withdrawal to `recovery`.
+export circuit clawback(id: Uint<64>): [] {
+    const key = disclose(id);
+    const p = openPending(key);
+    assert(blockTimeLt(p.unlockAt), "window closed");
+    const sk = guardianSk();
+    assert(pointEq(ecMulGenerator(sk), guardianPk), "not guardian");
+    assert(pointEq(ecAdd(duressPoint(), ecMul(p.flag.c1, sk)), p.flag.c2), "flag is not DURESS");
+    // Everything created from this withdrawal's start onwards is tainted.
+    const start = (p.unlockAt - delay) as Uint<64>;
+    taintFrom = frozen && taintFrom < start ? taintFrom : start;
+    frozen = true;
+    settle(key, p, Phase.clawed, recovery);
+}
+
+// After a freeze: send a tainted pending withdrawal to `recovery`, no decryption.
+export circuit sweep(id: Uint<64>): [] {
+    assertGuardian();
+    assert(frozen, "vault not frozen");
+    const key = disclose(id);
+    const p = openPending(key);
+    assert(p.unlockAt >= taintFrom, "not tainted");
+    settle(key, p, Phase.swept, recovery);
+}
+
+// Anyone (a keeper) can release an untainted withdrawal after its time-lock.
+export circuit finalize(id: Uint<64>): [] {
+    const key = disclose(id);
+    const p = openPending(key);
+    assert(blockTimeGte(p.unlockAt), "still time-locked");
+    assert(!frozen || p.unlockAt < taintFrom, "tainted: frozen vault");
+    settle(key, p, Phase.done, p.dest);
+}
+
+// After an incident: fresh slots (new PINs and templates), vault unfrozen.
+export circuit rearm(commits: Vector<4, Bytes<32>>): [] {
+    assertGuardian();
+    assert(frozen, "vault not frozen");
+    assert(outstanding == 0, "settle pending withdrawals first");
+    slotCommit = disclose(commits);
+    frozen = false;
+    taintFrom = 0;
+}

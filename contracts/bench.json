@@ -1,0 +1,51 @@
+{
+  "proofServer": "http://127.0.0.1:6301",
+  "recordedAt": "2026-11-26T00:14:54.991Z",
+  "provingBench": [
+    {
+      "circuit": "registerGuardian",
+      "proverKeyMB": 0.53,
+      "seconds": [
+        0.23,
+        0.14,
+        0.16
+      ]
+    },
+    {
+      "circuit": "deposit",
+      "proverKeyMB": 0.45,
+      "seconds": [
+        0.14,
+        0.09,
+        0.09
+      ]
+    },
+    {
+      "circuit": "withdraw",
+      "proverKeyMB": 24.65,
+      "seconds": [
+        2.42,
+        2.35,
+        2.44
+      ]
+    },
+    {
+      "circuit": "clawback",
+      "proverKeyMB": 2.1,
+      "seconds": [
+        0.47,
+        0.43,
+        0.4
+      ]
+    },
+    {
+      "circuit": "sweep",
+      "proverKeyMB": 1.06,
+      "seconds": [
+        0.29,
+        0.24,
+        0.2
+      ]
+    }
+  ]
+}

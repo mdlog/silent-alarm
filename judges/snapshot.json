@@ -1,0 +1,341 @@
+{
+  "recordedAt": "2026-11-27 03:16 UTC",
+  "network": "preview",
+  "vaults": [
+    {
+      "name": "E2E test 27 Nov",
+      "contractAddress": "51dd868acd2a7e6b1ec498587e3f5cd7d799a768837cb262a91c4861d249aa97",
+      "delaySecs": 900
+    }
+  ],
+  "txs": [
+    {
+      "vault": "E2E test 27 Nov",
+      "circuit": "deploy",
+      "txHash": "84393ffe8c91a65dc8ba8c8ad3995cacee99b130b57f6eda143a88fc0e1fc8df",
+      "block": 288299,
+      "timestamp": "2026-11-27T02:26:27.000Z",
+      "outcome": "confirmed",
+      "message": "Deployed \"E2E test 27 Nov\"",
+      "explorerUrl": ""
+    },
+    {
+      "vault": "E2E test 27 Nov",
+      "circuit": "registerGuardian",
+      "txHash": "781eac2ca8e33329f2c66c679e57a7cd4d510cd651fb53359e57b1b3f51547c6",
+      "block": 288340,
+      "timestamp": "2026-11-27T02:30:34.000Z",
+      "outcome": "confirmed",
+      "message": "Guardian key proven",
+      "explorerUrl": ""
+    },
+    {
+      "vault": "E2E test 27 Nov",
+      "circuit": "deposit",
+      "txHash": "e8958ba6399d58a4d9c414563011164636487ad41f00b402a9936ba63e29fcd4",
+      "block": 288353,
+      "timestamp": "2026-11-27T02:31:51.000Z",
+      "outcome": "confirmed",
+      "message": "Deposited",
+      "explorerUrl": ""
+    },
+    {
+      "vault": "E2E test 27 Nov",
+      "circuit": "withdraw",
+      "txHash": "ee4b5f90e2e66e10e41eed9d7ee47dd76fd7c93d6147ca4ec05b9e14128c7937",
+      "block": 288365,
+      "timestamp": "2026-11-27T02:33:04.000Z",
+      "outcome": "confirmed",
+      "message": "Sent",
+      "explorerUrl": ""
+    },
+    {
+      "vault": "E2E test 27 Nov",
+      "circuit": "withdraw",
+      "txHash": "2642f4f3f6c087c2cc4a1146917e5ecf493ebe32c3e71f99b494288bbbf88fcd",
+      "block": 288392,
+      "timestamp": "2026-11-27T02:35:46.000Z",
+      "outcome": "confirmed",
+      "message": "Sent",
+      "explorerUrl": ""
+    },
+    {
+      "vault": "E2E test 27 Nov",
+      "circuit": "clawback",
+      "txHash": "",
+      "block": 0,
+      "timestamp": "2026-11-27T02:36:07.000Z",
+      "outcome": "rejected-at-proving",
+      "message": "flag is not DURESS [MIDNIGHT_JS_P_CONTRACT_EXECUTION_FAILED] Details: Error executing circuit 'clawback' ← failed assert: flag is not DURESS",
+      "explorerUrl": ""
+    },
+    {
+      "vault": "E2E test 27 Nov",
+      "circuit": "clawback",
+      "txHash": "31a894a669c0305ab8a5d3118a64a34e5cf022f57f75b368acde5353c52618c4",
+      "block": 288528,
+      "timestamp": "2026-11-27T02:49:23.000Z",
+      "outcome": "confirmed",
+      "message": "Proved DURESS: #1 clawed back to recovery, vault frozen",
+      "explorerUrl": ""
+    },
+    {
+      "vault": "E2E test 27 Nov",
+      "circuit": "sweep",
+      "txHash": "b01a4ebe13748ece7eb6e31940601b0928030f3bc400cf3342c8be79cea13672",
+      "block": 288543,
+      "timestamp": "2026-11-27T02:50:53.000Z",
+      "outcome": "confirmed",
+      "message": "Swept tainted #0 to recovery",
+      "explorerUrl": ""
+    },
+    {
+      "vault": "E2E test 27 Nov",
+      "circuit": "rearm",
+      "txHash": "3a2df1ef95cc517cd447bb16cd1682499a28157a0abdc71986f481641f3d94d7",
+      "block": 288558,
+      "timestamp": "2026-11-27T02:52:19.000Z",
+      "outcome": "confirmed",
+      "message": "Vault re-armed with fresh PINs",
+      "explorerUrl": ""
+    },
+    {
+      "vault": "E2E test 27 Nov",
+      "circuit": "withdraw",
+      "txHash": "",
+      "block": 0,
+      "timestamp": "2026-11-27T02:52:47.000Z",
+      "outcome": "rejected-at-proving",
+      "message": "wrong PIN [MIDNIGHT_JS_P_CONTRACT_EXECUTION_FAILED] Details: Error executing circuit 'withdraw' ← failed assert: wrong PIN",
+      "explorerUrl": ""
+    },
+    {
+      "vault": "E2E test 27 Nov",
+      "circuit": "withdraw",
+      "txHash": "44030362e8103177886c6b6f3c8b1542e98d29bfc3df72a0d335b630a1fdd07f",
+      "block": 288569,
+      "timestamp": "2026-11-27T02:53:28.000Z",
+      "outcome": "confirmed",
+      "message": "Sent",
+      "explorerUrl": ""
+    },
+    {
+      "vault": "E2E test 27 Nov",
+      "circuit": "clawback",
+      "txHash": "",
+      "block": 0,
+      "timestamp": "2026-11-27T03:11:29.000Z",
+      "outcome": "rejected-at-proving",
+      "message": "flag is not DURESS [MIDNIGHT_JS_P_CONTRACT_EXECUTION_FAILED] Details: Error executing circuit 'clawback' ← failed assert: flag is not DURESS",
+      "explorerUrl": ""
+    },
+    {
+      "vault": "E2E test 27 Nov",
+      "circuit": "finalize",
+      "txHash": "f6af2d847098ee62e2e4c3e483b025dc3156d08fa5d4bf2ef927e0afa950add0",
+      "block": 288775,
+      "timestamp": "2026-11-27T03:14:03.000Z",
+      "outcome": "confirmed",
+      "message": "Withdrawal #2 released",
+      "explorerUrl": ""
+    }
+  ],
+  "quizPair": null,
+  "harness": [
+    {
+      "distinguisher": "flag-parity",
+      "observer": "single-tx",
+      "exposure": "chain",
+      "n": 1000,
+      "accuracy": 0.51,
+      "ci95Low": 0.479,
+      "ci95High": 0.5409,
+      "pass": true
+    },
+    {
+      "distinguisher": "tx-size",
+      "observer": "single-tx",
+      "exposure": "prover only (the unproven tx also carries the PIN and owner secret in plaintext)",
+      "n": 1000,
+      "accuracy": 0.505,
+      "ci95Low": 0.4741,
+      "ci95High": 0.5359,
+      "pass": true
+    },
+    {
+      "distinguisher": "transcript-shape",
+      "observer": "single-tx",
+      "exposure": "chain",
+      "n": 1000,
+      "accuracy": 0.5,
+      "ci95Low": 0.4691,
+      "ci95High": 0.5309,
+      "pass": true
+    },
+    {
+      "distinguisher": "ledger-shape",
+      "observer": "single-tx",
+      "exposure": "chain",
+      "n": 1000,
+      "accuracy": 0.528,
+      "ci95Low": 0.497,
+      "ci95High": 0.5588,
+      "pass": true
+    },
+    {
+      "distinguisher": "timing",
+      "observer": "single-tx",
+      "exposure": "owner device",
+      "n": 1000,
+      "accuracy": 0.505,
+      "ci95Low": 0.4741,
+      "ci95High": 0.5359,
+      "pass": true
+    },
+    {
+      "distinguisher": "timing-txbuild",
+      "observer": "single-tx",
+      "exposure": "owner device",
+      "n": 1000,
+      "accuracy": 0.519,
+      "ci95Low": 0.488,
+      "ci95High": 0.5498,
+      "pass": true
+    },
+    {
+      "distinguisher": "tx-size@history",
+      "observer": "history",
+      "exposure": "prover only (the unproven tx also carries the PIN and owner secret in plaintext)",
+      "n": 1000,
+      "accuracy": 0.629,
+      "ci95Low": 0.5986,
+      "ci95High": 0.6584,
+      "pass": false
+    },
+    {
+      "distinguisher": "transcript-shape@history",
+      "observer": "history",
+      "exposure": "chain",
+      "n": 1000,
+      "accuracy": 0.5,
+      "ci95Low": 0.4691,
+      "ci95High": 0.5309,
+      "pass": true
+    },
+    {
+      "distinguisher": "ledger-shape@history",
+      "observer": "history",
+      "exposure": "chain",
+      "n": 1000,
+      "accuracy": 0.515,
+      "ci95Low": 0.484,
+      "ci95High": 0.5459,
+      "pass": true
+    },
+    {
+      "distinguisher": "timing@history",
+      "observer": "history",
+      "exposure": "owner device",
+      "n": 1000,
+      "accuracy": 0.484,
+      "ci95Low": 0.4531,
+      "ci95High": 0.515,
+      "pass": true
+    },
+    {
+      "distinguisher": "timing-txbuild@history",
+      "observer": "history",
+      "exposure": "owner device",
+      "n": 1000,
+      "accuracy": 0.503,
+      "ci95Low": 0.4721,
+      "ci95High": 0.5339,
+      "pass": true
+    },
+    {
+      "distinguisher": "tx-size-proven",
+      "observer": "single-tx",
+      "exposure": "chain",
+      "n": 12,
+      "accuracy": 0.5,
+      "ci95Low": 0.2538,
+      "ci95High": 0.7462,
+      "pass": true
+    },
+    {
+      "distinguisher": "tx-size-proven@history",
+      "observer": "history",
+      "exposure": "chain",
+      "n": 12,
+      "accuracy": 0.5,
+      "ci95Low": 0.2538,
+      "ci95High": 0.7462,
+      "pass": true
+    },
+    {
+      "distinguisher": "control-guardian-key",
+      "observer": "control",
+      "exposure": "guardian only (by design)",
+      "n": 1000,
+      "accuracy": 1,
+      "ci95Low": 0.9962,
+      "ci95High": 1,
+      "pass": true,
+      "control": true
+    }
+  ],
+  "slotChiSquareP": 0.2895,
+  "slotOrderP": {
+    "commits": 0.2895189197890168,
+    "bundles": 0.5790749186043982,
+    "joint": 0.7632930789685495
+  },
+  "testsPassed": 157,
+  "provingBench": [
+    {
+      "circuit": "registerGuardian",
+      "proverKeyMB": 0.53,
+      "seconds": [
+        0.23,
+        0.14,
+        0.16
+      ]
+    },
+    {
+      "circuit": "deposit",
+      "proverKeyMB": 0.45,
+      "seconds": [
+        0.14,
+        0.09,
+        0.09
+      ]
+    },
+    {
+      "circuit": "withdraw",
+      "proverKeyMB": 24.65,
+      "seconds": [
+        2.42,
+        2.35,
+        2.44
+      ]
+    },
+    {
+      "circuit": "clawback",
+      "proverKeyMB": 2.1,
+      "seconds": [
+        0.47,
+        0.43,
+        0.4
+      ]
+    },
+    {
+      "circuit": "sweep",
+      "proverKeyMB": 1.06,
+      "seconds": [
+        0.29,
+        0.24,
+        0.2
+      ]
+    }
+  ]
+}

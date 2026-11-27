@@ -1,0 +1,39 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # Official installer, pinned to a release tag; then the pinned compiler.
+      - name: Install Compact toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -LsSf https://github.com/midnightntwrk/compact/releases/download/compact-v0.5.3/compact-installer.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+
+      - name: Install compactc 0.36.1
+        run: compact update 0.36.1
+
+      - run: npm ci
+
+      - name: Compile the contract (with keygen)
+        run: npm run compile
+
+      # compactc output is deterministic: the committed contract JS must match it.
+      - name: Generated contract code is committed and current
+        run: git diff --exit-code -- contracts/src/managed/vault
+
+      - run: npm test
+
+      - run: npm run build

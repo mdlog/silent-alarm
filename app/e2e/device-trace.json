@@ -1,0 +1,347 @@
+{
+  "recordedAt": "2026-11-26T06:45:37.908Z",
+  "rounds": 20,
+  "identicalTraces": true,
+  "normal": {
+    "signatures": [
+      [
+        [],
+        [],
+        "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone"
+      ]
+    ],
+    "meanMs": 152.75
+  },
+  "duress": {
+    "signatures": [
+      [
+        [],
+        [],
+        "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone"
+      ]
+    ],
+    "meanMs": 152.5
+  },
+  "rows": [
+    {
+      "cls": "NORMAL",
+      "ms": 169,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "DURESS",
+      "ms": 159,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "NORMAL",
+      "ms": 167,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "DURESS",
+      "ms": 160,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "NORMAL",
+      "ms": 155,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "DURESS",
+      "ms": 154,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "NORMAL",
+      "ms": 147,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "DURESS",
+      "ms": 142,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "NORMAL",
+      "ms": 143,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "DURESS",
+      "ms": 153,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "NORMAL",
+      "ms": 149,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "DURESS",
+      "ms": 156,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "NORMAL",
+      "ms": 158,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "DURESS",
+      "ms": 155,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "NORMAL",
+      "ms": 140,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "DURESS",
+      "ms": 158,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "NORMAL",
+      "ms": 153,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "DURESS",
+      "ms": 155,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "NORMAL",
+      "ms": 157,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "DURESS",
+      "ms": 159,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "NORMAL",
+      "ms": 156,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "DURESS",
+      "ms": 150,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "NORMAL",
+      "ms": 159,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "DURESS",
+      "ms": 161,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "NORMAL",
+      "ms": 142,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "DURESS",
+      "ms": 154,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "NORMAL",
+      "ms": 158,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "DURESS",
+      "ms": 153,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "NORMAL",
+      "ms": 155,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "DURESS",
+      "ms": 138,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "NORMAL",
+      "ms": 152,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "DURESS",
+      "ms": 153,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "NORMAL",
+      "ms": 146,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "DURESS",
+      "ms": 142,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "NORMAL",
+      "ms": 141,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "DURESS",
+      "ms": 149,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "NORMAL",
+      "ms": 142,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "DURESS",
+      "ms": 158,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "NORMAL",
+      "ms": 166,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    },
+    {
+      "cls": "DURESS",
+      "ms": 141,
+      "requests": [],
+      "storage": [],
+      "sentText": "WITHDRAWAL REQUESTEDSent ✓Settles in about 20 min. You can release it from your activity then.250 NIGHTTo 4242…4242Time-lockedDone",
+      "instrumentOk": true
+    }
+  ]
+}

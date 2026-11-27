@@ -1,0 +1,27 @@
+// The calls this browser made, in the shape judges/onchain.json holds (see README).
+import type { TxRecord } from '../types';
+import type { TxEvent } from '../vault/types';
+
+/** A call the contract itself refused: its circuit failed an assert, so nothing was sent. */
+const refusedByContract = (e: TxEvent) => !e.ok && /CONTRACT_EXECUTION_FAILED|failed assert/.test(e.message);
+
+/**
+ * One vault's calls, oldest first: every confirmed transaction and every call the contract
+ * refused. A wallet that would not answer or an indexer that briefly lost the contract
+ * says nothing about the contract, so those failures are not evidence and are left out.
+ */
+export function evidenceTxs(vaultName: string, vaultId: string, newestFirst: TxEvent[]): TxRecord[] {
+  return newestFirst
+    .filter((e) => e.vaultId === vaultId && (e.ok || refusedByContract(e)))
+    .reverse()
+    .map((e) => ({
+      vault: vaultName,
+      circuit: e.circuit,
+      txHash: e.txHash ?? '',
+      block: e.block ?? 0,
+      timestamp: new Date(e.at * 1000).toISOString(),
+      outcome: e.ok ? 'confirmed' : 'rejected-at-proving',
+      message: e.message,
+      explorerUrl: '',
+    }));
+}

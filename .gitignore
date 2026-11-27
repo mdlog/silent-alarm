@@ -1,0 +1,13 @@
+node_modules/
+app/dist/
+# compactc output: keys and zkir are rebuilt by `npm run compile` (~26 MB);
+# the generated contract JS is committed so tests run without the compiler.
+contracts/src/managed/*/keys/
+contracts/src/managed/*/zkir/
+*.log
+*.tsbuildinfo
+.env
+.env.*
+# wallet seeds and private state never enter the repo
+*.seed
+secrets/

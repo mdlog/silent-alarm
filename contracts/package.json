@@ -1,0 +1,26 @@
+{
+  "name": "@silent-alarm/contracts",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "compact": "compact compile +0.36.1 src/vault.compact src/managed/vault",
+    "compact:fast": "compact compile +0.36.1 --skip-zk src/vault.compact src/managed/vault",
+    "test": "vitest run",
+    "bench": "vite-node scripts/prove-bench.ts 3"
+  },
+  "dependencies": {
+    "@midnight-ntwrk/compact-runtime": "0.21.0",
+    "@silent-alarm/crypto": "0.1.0"
+  },
+  "devDependencies": {
+    "@midnight-ntwrk/midnight-js-contracts": "5.0.1",
+    "@midnight-ntwrk/midnight-js-http-client-proof-provider": "5.0.1",
+    "@midnight-ntwrk/midnight-js-node-zk-config-provider": "5.0.1",
+    "@midnight-ntwrk/midnight-js-protocol": "5.0.1",
+    "@midnight-ntwrk/midnight-js-types": "5.0.1",
+    "typescript": "~5.9.2",
+    "vitest": "^3.2.4"
+  }
+}

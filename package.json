@@ -1,0 +1,25 @@
+{
+  "name": "silent-alarm",
+  "private": true,
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "description": "Silent Alarm: the invisible duress signal for time-locked vaults, on Midnight.",
+  "workspaces": [
+    "packages/crypto",
+    "contracts",
+    "app",
+    "harness"
+  ],
+  "scripts": {
+    "compile": "npm --workspace contracts run compact",
+    "test": "npm --workspace packages/crypto run test && npm --workspace contracts run test && npm --workspace app run test && npm --workspace harness run test",
+    "bench": "npm --workspace contracts run bench",
+    "harness": "npm --workspace harness run harness",
+    "dev": "npm --workspace app run dev",
+    "build": "npm --workspace app run build",
+    "snapshot": "node scripts/snapshot.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

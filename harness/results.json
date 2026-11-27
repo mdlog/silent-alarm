@@ -1,0 +1,648 @@
+{
+  "recordedAt": "2026-11-26T00:07:14.357Z",
+  "n": 1000,
+  "harness": [
+    {
+      "distinguisher": "slot-order",
+      "observer": "setup",
+      "exposure": "chain + owner device",
+      "n": 1000,
+      "accuracy": null,
+      "ci95Low": null,
+      "ci95High": null,
+      "pass": true,
+      "observable": "position of the NORMAL slot among the 4 on-chain commitments and the 4 device bundles (chi-square)",
+      "classifier": "commits chi2=3.75 df=3 p=0.290; bundles chi2=1.97 df=3 p=0.579; joint chi2=10.85 df=15 p=0.763"
+    },
+    {
+      "distinguisher": "flag-parity",
+      "observer": "single-tx",
+      "exposure": "chain",
+      "n": 1000,
+      "accuracy": 0.51,
+      "ci95Low": 0.479,
+      "ci95High": 0.5409,
+      "pass": true,
+      "observable": "low 4 bits of x and y of flag.c1 and flag.c2 on the ledger (16 bits): best single bit or naive Bayes",
+      "classifier": "naive Bayes over all bits"
+    },
+    {
+      "distinguisher": "tx-size",
+      "observer": "single-tx",
+      "exposure": "prover only (the unproven tx also carries the PIN and owner secret in plaintext)",
+      "n": 1000,
+      "accuracy": 0.505,
+      "ci95Low": 0.4741,
+      "ci95High": 0.5359,
+      "pass": true,
+      "observable": "byte length of the unproven withdraw call transaction",
+      "classifier": "threshold x < 3125"
+    },
+    {
+      "distinguisher": "transcript-shape",
+      "observer": "single-tx",
+      "exposure": "chain",
+      "n": 1000,
+      "accuracy": 0.5,
+      "ci95Low": 0.4691,
+      "ci95High": 0.5309,
+      "pass": true,
+      "observable": "op count of the public transcript (carried by the on-chain transaction)",
+      "classifier": "threshold x >= 60"
+    },
+    {
+      "distinguisher": "ledger-shape",
+      "observer": "single-tx",
+      "exposure": "chain",
+      "n": 1000,
+      "accuracy": 0.528,
+      "ci95Low": 0.497,
+      "ci95High": 0.5588,
+      "pass": true,
+      "observable": "growth of the serialized public contract state (bytes)",
+      "classifier": "threshold x < -454"
+    },
+    {
+      "distinguisher": "timing",
+      "observer": "single-tx",
+      "exposure": "owner device",
+      "n": 1000,
+      "accuracy": 0.505,
+      "ci95Low": 0.4741,
+      "ci95High": 0.5359,
+      "pass": true,
+      "observable": "owner-device wall time: PIN -> bundle -> withdraw (simulator, ms)",
+      "classifier": "threshold x >= 21.555275000006077"
+    },
+    {
+      "distinguisher": "timing-txbuild",
+      "observer": "single-tx",
+      "exposure": "owner device",
+      "n": 1000,
+      "accuracy": 0.519,
+      "ci95Low": 0.488,
+      "ci95High": 0.5498,
+      "pass": true,
+      "observable": "owner-device wall time to build the unproven withdraw tx (ms)",
+      "classifier": "threshold x >= 49.96741199999815"
+    },
+    {
+      "distinguisher": "tx-size@history",
+      "observer": "history",
+      "exposure": "prover only (the unproven tx also carries the PIN and owner secret in plaintext)",
+      "n": 1000,
+      "accuracy": 0.629,
+      "ci95Low": 0.5986,
+      "ci95High": 0.6584,
+      "pass": false,
+      "observable": "byte length of the unproven withdraw call transaction, vs the vault's past NORMAL withdrawals",
+      "classifier": "threshold x >= 1"
+    },
+    {
+      "distinguisher": "transcript-shape@history",
+      "observer": "history",
+      "exposure": "chain",
+      "n": 1000,
+      "accuracy": 0.5,
+      "ci95Low": 0.4691,
+      "ci95High": 0.5309,
+      "pass": true,
+      "observable": "op count of the public transcript (carried by the on-chain transaction), vs the vault's past NORMAL withdrawals",
+      "classifier": "threshold x >= 0"
+    },
+    {
+      "distinguisher": "ledger-shape@history",
+      "observer": "history",
+      "exposure": "chain",
+      "n": 1000,
+      "accuracy": 0.515,
+      "ci95Low": 0.484,
+      "ci95High": 0.5459,
+      "pass": true,
+      "observable": "growth of the serialized public contract state (bytes), vs the vault's past NORMAL withdrawals",
+      "classifier": "threshold x >= 220"
+    },
+    {
+      "distinguisher": "timing@history",
+      "observer": "history",
+      "exposure": "owner device",
+      "n": 1000,
+      "accuracy": 0.484,
+      "ci95Low": 0.4531,
+      "ci95High": 0.515,
+      "pass": true,
+      "observable": "owner-device wall time: PIN -> bundle -> withdraw (simulator, ms), vs the vault's past NORMAL withdrawals",
+      "classifier": "threshold x < 1.590582999999242"
+    },
+    {
+      "distinguisher": "timing-txbuild@history",
+      "observer": "history",
+      "exposure": "owner device",
+      "n": 1000,
+      "accuracy": 0.503,
+      "ci95Low": 0.4721,
+      "ci95High": 0.5339,
+      "pass": true,
+      "observable": "owner-device wall time to build the unproven withdraw tx (ms), vs the vault's past NORMAL withdrawals",
+      "classifier": "threshold x < 9.653495000005933"
+    },
+    {
+      "distinguisher": "tx-size-proven",
+      "observer": "single-tx",
+      "exposure": "chain",
+      "n": 12,
+      "accuracy": 0.5,
+      "ci95Low": 0.2538,
+      "ci95High": 0.7462,
+      "pass": true,
+      "observable": "byte length of the PROVEN withdraw transaction (what lands on chain)",
+      "classifier": "threshold x >= 7233"
+    },
+    {
+      "distinguisher": "tx-size-proven@history",
+      "observer": "history",
+      "exposure": "chain",
+      "n": 12,
+      "accuracy": 0.5,
+      "ci95Low": 0.2538,
+      "ci95High": 0.7462,
+      "pass": true,
+      "observable": "byte length of the PROVEN withdraw transaction (what lands on chain), vs the vault's past NORMAL withdrawals",
+      "classifier": "threshold x >= 0"
+    },
+    {
+      "distinguisher": "control-guardian-key",
+      "observer": "control",
+      "exposure": "guardian only (by design)",
+      "n": 1000,
+      "accuracy": 1,
+      "ci95Low": 0.9962,
+      "ci95High": 1,
+      "pass": true,
+      "observable": "flag decrypted with the guardian secret key (must be ~100%, proves the harness can see a real signal)",
+      "classifier": "bit 0",
+      "control": true
+    }
+  ],
+  "slotChiSquareP": 0.2895,
+  "slotOrder": {
+    "commits": {
+      "counts": [
+        263,
+        262,
+        250,
+        225
+      ],
+      "chi2": 3.752,
+      "df": 3,
+      "p": 0.2895189197890168
+    },
+    "bundles": {
+      "counts": [
+        239,
+        259,
+        239,
+        263
+      ],
+      "chi2": 1.968,
+      "df": 3,
+      "p": 0.5790749186043982
+    },
+    "joint": {
+      "counts": [
+        64,
+        67,
+        64,
+        68,
+        56,
+        61,
+        68,
+        77,
+        63,
+        65,
+        58,
+        64,
+        56,
+        66,
+        49,
+        54
+      ],
+      "chi2": 10.847999999999999,
+      "df": 15,
+      "p": 0.7632930789685495
+    }
+  },
+  "diagnosticsBySlotPosition": {
+    "tx-size": [
+      {
+        "slotPos": 0,
+        "n": 810,
+        "mean": 3126.47,
+        "min": 3118,
+        "max": 3130
+      },
+      {
+        "slotPos": 1,
+        "n": 712,
+        "mean": 3126.47,
+        "min": 3118,
+        "max": 3130
+      },
+      {
+        "slotPos": 2,
+        "n": 761,
+        "mean": 3126.44,
+        "min": 3119,
+        "max": 3130
+      },
+      {
+        "slotPos": 3,
+        "n": 717,
+        "mean": 3126.61,
+        "min": 3117,
+        "max": 3130
+      }
+    ],
+    "transcript-shape": [
+      {
+        "slotPos": 0,
+        "n": 810,
+        "mean": 60,
+        "min": 60,
+        "max": 60
+      },
+      {
+        "slotPos": 1,
+        "n": 712,
+        "mean": 60,
+        "min": 60,
+        "max": 60
+      },
+      {
+        "slotPos": 2,
+        "n": 761,
+        "mean": 60,
+        "min": 60,
+        "max": 60
+      },
+      {
+        "slotPos": 3,
+        "n": 717,
+        "mean": 60,
+        "min": 60,
+        "max": 60
+      }
+    ],
+    "ledger-shape": [
+      {
+        "slotPos": 0,
+        "n": 810,
+        "mean": 135.87,
+        "min": -459,
+        "max": 521
+      },
+      {
+        "slotPos": 1,
+        "n": 712,
+        "mean": 100.8,
+        "min": -458,
+        "max": 521
+      },
+      {
+        "slotPos": 2,
+        "n": 761,
+        "mean": 122.09,
+        "min": -458,
+        "max": 521
+      },
+      {
+        "slotPos": 3,
+        "n": 717,
+        "mean": 129.88,
+        "min": -458,
+        "max": 521
+      }
+    ],
+    "timing": [
+      {
+        "slotPos": 0,
+        "n": 810,
+        "mean": 23.79,
+        "min": 17.883172999999715,
+        "max": 41.03686799999559
+      },
+      {
+        "slotPos": 1,
+        "n": 712,
+        "mean": 23.79,
+        "min": 17.991087000000107,
+        "max": 42.45030599999882
+      },
+      {
+        "slotPos": 2,
+        "n": 761,
+        "mean": 23.79,
+        "min": 17.982058000000052,
+        "max": 43.228516000002855
+      },
+      {
+        "slotPos": 3,
+        "n": 717,
+        "mean": 23.53,
+        "min": 17.98494400000027,
+        "max": 43.163032999997085
+      }
+    ],
+    "timing-txbuild": [
+      {
+        "slotPos": 0,
+        "n": 810,
+        "mean": 53.46,
+        "min": 39.8045460000003,
+        "max": 80.45448500000202
+      },
+      {
+        "slotPos": 1,
+        "n": 712,
+        "mean": 53.43,
+        "min": 40.07249499999989,
+        "max": 91.79401599999983
+      },
+      {
+        "slotPos": 2,
+        "n": 761,
+        "mean": 53.75,
+        "min": 40.385753999999906,
+        "max": 85.6725379999989
+      },
+      {
+        "slotPos": 3,
+        "n": 717,
+        "mean": 53.29,
+        "min": 40.23718199999985,
+        "max": 86.674794999999
+      }
+    ]
+  },
+  "provenTxBytes": [
+    {
+      "vault": 0,
+      "cls": "normal",
+      "role": "history",
+      "bytes": 7235,
+      "slotPos": 1
+    },
+    {
+      "vault": 0,
+      "cls": "normal",
+      "role": "test",
+      "bytes": 7235,
+      "slotPos": 1
+    },
+    {
+      "vault": 0,
+      "cls": "duress",
+      "role": "test",
+      "bytes": 7235,
+      "slotPos": 2
+    },
+    {
+      "vault": 1,
+      "cls": "normal",
+      "role": "history",
+      "bytes": 7235,
+      "slotPos": 1
+    },
+    {
+      "vault": 1,
+      "cls": "normal",
+      "role": "test",
+      "bytes": 7235,
+      "slotPos": 1
+    },
+    {
+      "vault": 1,
+      "cls": "duress",
+      "role": "test",
+      "bytes": 7235,
+      "slotPos": 0
+    },
+    {
+      "vault": 2,
+      "cls": "normal",
+      "role": "history",
+      "bytes": 7235,
+      "slotPos": 0
+    },
+    {
+      "vault": 2,
+      "cls": "normal",
+      "role": "test",
+      "bytes": 7235,
+      "slotPos": 0
+    },
+    {
+      "vault": 2,
+      "cls": "duress",
+      "role": "test",
+      "bytes": 7235,
+      "slotPos": 2
+    },
+    {
+      "vault": 3,
+      "cls": "normal",
+      "role": "history",
+      "bytes": 7235,
+      "slotPos": 3
+    },
+    {
+      "vault": 3,
+      "cls": "duress",
+      "role": "test",
+      "bytes": 7233,
+      "slotPos": 1
+    },
+    {
+      "vault": 3,
+      "cls": "normal",
+      "role": "test",
+      "bytes": 7233,
+      "slotPos": 3
+    },
+    {
+      "vault": 4,
+      "cls": "normal",
+      "role": "history",
+      "bytes": 7235,
+      "slotPos": 3
+    },
+    {
+      "vault": 4,
+      "cls": "duress",
+      "role": "test",
+      "bytes": 7235,
+      "slotPos": 0
+    },
+    {
+      "vault": 4,
+      "cls": "normal",
+      "role": "test",
+      "bytes": 7235,
+      "slotPos": 3
+    },
+    {
+      "vault": 5,
+      "cls": "normal",
+      "role": "history",
+      "bytes": 7235,
+      "slotPos": 3
+    },
+    {
+      "vault": 5,
+      "cls": "duress",
+      "role": "test",
+      "bytes": 7235,
+      "slotPos": 1
+    },
+    {
+      "vault": 5,
+      "cls": "normal",
+      "role": "test",
+      "bytes": 7233,
+      "slotPos": 3
+    },
+    {
+      "vault": 6,
+      "cls": "normal",
+      "role": "history",
+      "bytes": 7233,
+      "slotPos": 3
+    },
+    {
+      "vault": 6,
+      "cls": "duress",
+      "role": "test",
+      "bytes": 7233,
+      "slotPos": 2
+    },
+    {
+      "vault": 6,
+      "cls": "normal",
+      "role": "test",
+      "bytes": 7235,
+      "slotPos": 3
+    },
+    {
+      "vault": 7,
+      "cls": "normal",
+      "role": "history",
+      "bytes": 7235,
+      "slotPos": 2
+    },
+    {
+      "vault": 7,
+      "cls": "duress",
+      "role": "test",
+      "bytes": 7235,
+      "slotPos": 0
+    },
+    {
+      "vault": 7,
+      "cls": "normal",
+      "role": "test",
+      "bytes": 7235,
+      "slotPos": 2
+    },
+    {
+      "vault": 8,
+      "cls": "normal",
+      "role": "history",
+      "bytes": 7233,
+      "slotPos": 0
+    },
+    {
+      "vault": 8,
+      "cls": "normal",
+      "role": "test",
+      "bytes": 7235,
+      "slotPos": 0
+    },
+    {
+      "vault": 8,
+      "cls": "duress",
+      "role": "test",
+      "bytes": 7235,
+      "slotPos": 1
+    },
+    {
+      "vault": 9,
+      "cls": "normal",
+      "role": "history",
+      "bytes": 7234,
+      "slotPos": 0
+    },
+    {
+      "vault": 9,
+      "cls": "duress",
+      "role": "test",
+      "bytes": 7235,
+      "slotPos": 2
+    },
+    {
+      "vault": 9,
+      "cls": "normal",
+      "role": "test",
+      "bytes": 7235,
+      "slotPos": 0
+    },
+    {
+      "vault": 10,
+      "cls": "normal",
+      "role": "history",
+      "bytes": 7235,
+      "slotPos": 1
+    },
+    {
+      "vault": 10,
+      "cls": "normal",
+      "role": "test",
+      "bytes": 7235,
+      "slotPos": 1
+    },
+    {
+      "vault": 10,
+      "cls": "duress",
+      "role": "test",
+      "bytes": 7235,
+      "slotPos": 0
+    },
+    {
+      "vault": 11,
+      "cls": "normal",
+      "role": "history",
+      "bytes": 7235,
+      "slotPos": 1
+    },
+    {
+      "vault": 11,
+      "cls": "duress",
+      "role": "test",
+      "bytes": 7235,
+      "slotPos": 2
+    },
+    {
+      "vault": 11,
+      "cls": "normal",
+      "role": "test",
+      "bytes": 7235,
+      "slotPos": 1
+    }
+  ],
+  "runtimeSeconds": 417,
+  "notes": [
+    "proven tx bytes by slot position 0..3: [[7233,7234,7235],[7233,7235],[7233,7235],[7233,7235]]",
+    "pass band: |accuracy - 50%| <= 4.2 pp at n >= 1000 held-out test trials; smaller samples pass when the 95% Wilson CI contains 50%.",
+    "train/test split is by vault, so no vault contributes to both halves.",
+    "HAR and IndexedDB write-order distinguishers run against the app with Playwright (src/app-hooks.ts); not in this run."
+  ]
+}
