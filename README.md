@@ -219,7 +219,7 @@ One dashboard per vault. Every screen needs 1AM connected and the key store unlo
 
 | Route | What |
 |---|---|
-| `/` | Welcome and **Connect 1AM wallet**; goes to `/app` once the key store is open |
+| `/` | Landing page: an animated scene of one real duress withdrawal (the owner's phone shows "Sent ✓", the chain shows an ordinary `withdraw`, only the guardian's console raises the alarm), how it works, the evidence in numbers, and the demo video. **Launch App** (top right) opens `/app` |
 | `/app` | Overview: what to do next ("Finish setting up"), open alarms with their clawback (only in a browser that holds the vault's guardian key), balance, time-lock, limit, and the withdrawals with **Release** |
 | `/app/withdraw` | Send, PIN pad, "Sent ✓". The same for every PIN, and no red, ever: an attacker over the owner's shoulder sees an ordinary wallet |
 | `/app/deposit` | Add funds from the wallet |
@@ -229,7 +229,7 @@ One dashboard per vault. Every screen needs 1AM connected and the key store unlo
 | `/app/new` | A new vault in four steps: guardian key and PINs (or "I have a bundle from my guardian"), policy, deploy and fund, activate |
 | `/judges` | The evidence above, and the on-chain transactions once recorded |
 
-The pages before the dashboard redirect: `/owner` to `/app`, `/guardian` to `/app/guardian`, `/guardian/setup` and `/owner/setup` to `/app/new`.
+Until 1AM is connected and the key store is open, every `/app` path shows the **Connect 1AM wallet** gate, then the section it names. The pages before the dashboard redirect: `/owner` to `/app`, `/guardian` to `/app/guardian`, `/guardian/setup` and `/owner/setup` to `/app/new`.
 
 ## End-to-end test on chain (Preview)
 
@@ -241,7 +241,7 @@ It needs a funded 1AM account, so a person on the team runs it.
    - Install the [1AM wallet](https://chromewebstore.google.com/detail/1am/bphnkdkcnfhompoegfpgnkidcjfbojjp), switch it to **preview**, fund the account from the [Preview faucet](https://faucet.preview.midnight.network/) and let DUST accrue.
    - One browser and one account can play both roles for a test. For the real separation, use two browsers (or profiles): one owner, one guardian.
    - Keep a single 1AM window open (popup or side panel, not both) and stay on the funded account: 1AM refuses a connection when its active account changes while it asks.
-2. **Serve the app.** `npm run dev` serves the ZK artifacts from `contracts/src/managed/vault` at `/zk/vault/`. For a hosted build, run `npm run compile && npm run build` and host `app/dist` (`public/_redirects` handles routes).
+2. **Serve the app.** `npm run dev` serves the ZK artifacts from `contracts/src/managed/vault` at `/zk/vault/`. For a hosted build, run `npm run compile && npm run build` and host `app/dist` (`public/_redirects` handles routes). The public deployment, https://silent-alarm.mdloglabs.org, is that build behind Caddy on Railway: `deploy/deploy.sh` builds here (the proving keys are not in git) and uploads `dist/` with `deploy/Dockerfile` and `deploy/Caddyfile`.
 3. **Proof server (recommended).** `docker run -p 6300:6300 midnightntwrk/proof-server:9.0.2`, then in the wallet menu: **Proofs are made by** → Change → `http://localhost:6300`. Without it, 1AM's server proves, and sees the PIN.
 4. **Connect and unlock.** Click **Connect wallet** and approve in 1AM. In the wallet menu, type a key-store passphrase (16+ characters, 3 kinds of character), then type it again. Keep it: it cannot be recovered.
 5. **Guardian key.** In the guardian's browser: **New vault** (vault picker), step 1, **Generate key and PINs**. Note the four PINs now: they are shown once.

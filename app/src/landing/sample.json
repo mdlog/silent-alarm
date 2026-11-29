@@ -1,0 +1,62 @@
+{
+  "source": "Midnight Preview, decoded from the public indexer with the compiled contract's ledger() at the duress withdrawal's block (video/chainview.mjs). The two withdrawals filmed in the demo video; guardianReads is what the guardian's console decrypted during that take.",
+  "network": "preview",
+  "vault": "de4f3a152d567a1e3a041adaa35fe1988c2d9eeb0f778d8f5babebea7efe23a2",
+  "height": 318337,
+  "explorerTx": "https://preview.midnightexplorer.com/transactions/0x",
+  "withdrawals": [
+    {
+      "id": 0,
+      "tx": "b6cd05ad89e652fe225852790902fb5909dcda6830184f6473d5e598d0eedf02",
+      "block": 318326,
+      "bytes": 10499,
+      "amount": 2,
+      "dest": "227b02045891a05ba6cbea3e2add798be985d5c56752f89e9e40f812af490631",
+      "unlockAt": 1795927836,
+      "flag": {
+        "c1": "278047a5cadf3e470ba81302cde155330e85cecb8a87688bfc7cf5b6a23154e4",
+        "c2": "3e1a76e09d8fa7d7ec4f1d00615fbe01730801bc79f2921fa4e0636b7b37f55a"
+      },
+      "guardianReads": "normal",
+      "time": 1795926654000
+    },
+    {
+      "id": 1,
+      "tx": "7ac956ef161a4859aded2ce5644bb5e34a6a93d4c75dfb475e31daac8d5b9a6b",
+      "block": 318337,
+      "bytes": 10502,
+      "amount": 3,
+      "dest": "227b02045891a05ba6cbea3e2add798be985d5c56752f89e9e40f812af490631",
+      "unlockAt": 1795927902,
+      "flag": {
+        "c1": "3d70f6e8760821f178f128b4f3eff25df0a2c0991bc1af44b3527aef4ad7a19e",
+        "c2": "4db092ec28176afad679712a24a4b3f902b6eb9f185c4d1bc9757b14a6601c6"
+      },
+      "guardianReads": "duress",
+      "time": 1795926720000
+    }
+  ],
+  "setup": [
+    {
+      "circuit": "deploy",
+      "message": "Deployed \u201cCamille\u2019s savings\u201d",
+      "tx": "83b6c89f9f4ccaba5513016f2b20b8120c5f08717db11cb97abf726d86177b7d",
+      "block": 318288,
+      "time": 1795926426001
+    },
+    {
+      "circuit": "deposit",
+      "message": "Deposited 20 NIGHT",
+      "tx": "47fb8e20996700fe6349e5783b1b2f7dfd35f5f122ee36ebe2d7f26f653b0bd7",
+      "block": 318296,
+      "time": 1795926474000
+    },
+    {
+      "circuit": "registerGuardian",
+      "message": "Guardian key proven",
+      "tx": "851d3afc2fe7441f104b4c38691834758f4cedb10a72e02dd96c2b68cbba0b10",
+      "block": 318303,
+      "time": 1795926516000
+    }
+  ]
+}

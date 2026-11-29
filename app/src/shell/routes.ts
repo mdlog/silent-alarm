@@ -1,10 +1,10 @@
-// Where a path leads: the welcome screen, a dashboard section, the evidence page,
+// Where a path leads: the landing page, a dashboard section, the evidence page,
 // or a redirect from one of the pages the dashboard replaced.
 
 export type Section = 'overview' | 'withdraw' | 'deposit' | 'activity' | 'guardian' | 'settings' | 'new';
 
 export type Route =
-  | { kind: 'welcome' }
+  | { kind: 'landing' }
   | { kind: 'app'; section: Section }
   | { kind: 'evidence' }
   | { kind: 'redirect'; to: string }
@@ -21,12 +21,13 @@ export const LEGACY_REDIRECTS: Readonly<Record<string, string>> = {
 const SECTIONS: readonly Section[] = ['overview', 'withdraw', 'deposit', 'activity', 'guardian', 'settings', 'new'];
 
 /**
- * `unlocked`: 1AM is connected and the key store is open. A section path resolves the
- * same either way, so a deep link survives the unlock; the shell shows the gate meanwhile.
+ * A path resolves the same whether or not 1AM is connected, so a deep link survives the
+ * unlock; until then the dashboard shows its wallet gate. "/" is always the landing page,
+ * whose Launch App button leads to /app.
  */
-export function resolveRoute(path: string, { unlocked }: { unlocked: boolean }): Route {
+export function resolveRoute(path: string): Route {
   const p = path.length > 1 ? path.replace(/\/$/, '') : path;
-  if (p === '/') return unlocked ? { kind: 'redirect', to: '/app' } : { kind: 'welcome' };
+  if (p === '/') return { kind: 'landing' };
   if (p === '/judges') return { kind: 'evidence' };
   if (p in LEGACY_REDIRECTS) return { kind: 'redirect', to: LEGACY_REDIRECTS[p] };
   if (p === '/app') return { kind: 'app', section: 'overview' };

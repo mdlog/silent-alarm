@@ -190,8 +190,7 @@
   align-items: flex-start;
   gap: 10px;
 }
-.app-gate-icon,
-.app-welcome-icon {
+.app-gate-icon {
   display: grid;
   place-items: center;
   width: 42px;
@@ -388,23 +387,6 @@
 }
 .app-picker-open {
   padding: 8px 2px 2px;
-}
-
-/* ---- welcome ---- */
-.app-welcome {
-  max-width: 620px;
-  margin: 9vh auto 0;
-  align-items: flex-start;
-}
-.app-welcome h1 {
-  margin: 4px 0 0;
-  font: 400 44px/1.1 var(--serif);
-  letter-spacing: -0.02em;
-}
-.app-welcome > p {
-  margin: 0;
-  font-size: 17px;
-  color: #3b3f37;
 }
 
 /* ---- sections: withdraw, deposit, activity, settings ---- */
@@ -1120,9 +1102,6 @@
   }
   .app-main-gate {
     margin-top: 16px;
-  }
-  .app-welcome h1 {
-    font-size: 34px;
   }
   .app-stats {
     grid-template-columns: minmax(0, 1fr);

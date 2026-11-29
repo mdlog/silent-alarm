@@ -3,10 +3,10 @@
 import { useEffect } from 'react';
 import { Toasts } from './components/Chrome';
 import { Link, redirect, usePath } from './router';
+import { Landing } from './landing/Landing';
 import { Judges } from './routes/Judges';
 import { AppShell, ShellTop } from './shell/AppShell';
 import { guardSection, resolveRoute, sectionPath } from './shell/routes';
-import { Welcome } from './shell/Welcome';
 import { selectedVault, useGuardianDaemon, useStore, useTicker, useVaultPolling } from './store';
 
 export function App() {
@@ -18,7 +18,7 @@ export function App() {
   useVaultPolling();
   useGuardianDaemon();
   const unlocked = !!s.wallet && !!s.chainCtx;
-  const route = resolveRoute(path, { unlocked });
+  const route = resolveRoute(path);
   const section = route.kind === 'app' ? guardSection(route.section, selectedVault(s)?.hasGuardianKey ?? false) : null;
   // A redirect from an old page, or (once unlocked, so a deep link survives the gate)
   // from the Guardian section of a vault whose guardian key is not in this browser.
@@ -32,7 +32,7 @@ export function App() {
   }, [path]);
 
   let page: React.ReactElement | null = null;
-  if (route.kind === 'welcome') page = <Welcome />;
+  if (route.kind === 'landing') page = <Landing />;
   else if (route.kind === 'app') page = <AppShell section={section!} />;
   else if (route.kind === 'evidence')
     page = (
