@@ -4,12 +4,12 @@
 
 Silent Alarm is a NIGHT vault with four valid PINs: one normal PIN and three duress PINs. Every withdrawal looks the same, both on chain and on the owner's phone ("Sent ✓"). Only the owner's guardian can tell a duress withdrawal apart. While the time-lock runs, the guardian can prove the withdrawal was made under duress, in zero knowledge, and claw the funds back to a recovery address fixed at deploy.
 
-> **Status, 27 Nov 2026**
+> **Status, 29 Nov 2026**
 >
 > | Part | State |
 > |---|---|
 > | Contract | Complete: 7 circuits, compiled with keys |
-> | Tests | 177 pass: crypto 10, contracts 92, app 65, harness 10 |
+> | Tests | 186 pass: crypto 10, contracts 92, app 74, harness 10 |
 > | App | On chain only (Midnight Preview), every call through the 1AM wallet. The in-process Simulator is kept for the tests, the harness and the bench; the app no longer has a Simulator mode or a `/demo` page |
 > | On chain | End-to-end run on Preview, 27 Nov 2026: all seven circuits confirmed, three contract refusals recorded, every proof made on a local proof server. See [the run](#the-run-27-nov-2026) and `judges/onchain.json` |
 >
@@ -121,7 +121,7 @@ They cannot be in two places at once: the guardian is remote and unknown to them
 |---|---|---|
 | `packages/crypto` | 10 | ElGamal, re-randomisation, commitments, setup, CSPRNG shuffle, χ² |
 | `contracts` | 92 | Every circuit and assert, unlock-window edges, clock near zero, taint ordering, re-arm, and the attack scenarios above as end-to-end tests |
-| `app` | 65 | The dashboard's routes and old-page redirects, its setup checklist, per-vault guardian signals and policy form; the on-chain rules (clawback lead, the re-arm bundle check, DUST display, proof-server URL, the call log and which calls count as evidence in `judges/onchain.json`), whose words an error message quotes (wallet, prover or contract), retrying reads the indexer briefly misses, key-store unlock against a real LevelDB (new store typed twice, wrong passphrase rejected), the indexer wait after deploy, wallet errors, guardian scheduling and taint classification, the bundle codec, units, and the Simulator client running the whole withdraw / clawback / sweep / re-arm script |
+| `app` | 74 | The dashboard's routes and old-page redirects, its setup checklist, per-vault guardian signals and policy form; the on-chain rules (clawback lead, the re-arm bundle check, DUST display, proof-server URL, the call log and which calls count as evidence in `judges/onchain.json`), whose words an error message quotes (wallet, prover or contract), retrying reads the indexer briefly misses, key-store unlock against a real LevelDB (new store typed twice, wrong passphrase rejected), the indexer wait after deploy, wallet errors, guardian scheduling and taint classification, the bundle codec, units, and the Simulator client running the whole withdraw / clawback / sweep / re-arm script |
 | `harness` | 10 | Statistics helpers, plus a small-N smoke run of every distinguisher with a regression guard (constant transcript length across slots) |
 
 ### Statistical harness (`harness/`)
@@ -324,6 +324,8 @@ What the run turned up, and what changed:
 - A vector index derived from a witness is not allowed. The slot check is an OR over the four commitments.
 - compactc output, including keygen, is deterministic. CI recompiles and fails if `contracts/src/managed/vault` changes.
 
-## License
+## License and attribution
 
 Apache-2.0. See [LICENSE](LICENSE).
+
+Built on [Midnight](https://midnight.network): the contract is written in [Compact](https://docs.midnight.network) and the app uses Midnight.js. Made for the Midnight Buildathon, Wave 3.

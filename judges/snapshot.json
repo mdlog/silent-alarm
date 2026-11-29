@@ -1,5 +1,5 @@
 {
-  "recordedAt": "2026-11-27 06:57 UTC",
+  "recordedAt": "2026-11-29 02:13 UTC",
   "network": "preview",
   "vaults": [
     {
@@ -290,7 +290,7 @@
     "bundles": 0.5790749186043982,
     "joint": 0.7632930789685495
   },
-  "testsPassed": 177,
+  "testsPassed": 186,
   "provingBench": [
     {
       "circuit": "registerGuardian",
