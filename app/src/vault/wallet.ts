@@ -23,7 +23,7 @@ export const CHAIN_LABEL = DEFAULT_NETWORK === 'preprod' ? 'Preprod' : 'Preview'
 
 /**
  * The block explorer for a network: Midnight Explorer (community-run) serves Preview at
- * preview.midnightexplorer.com, with transactions at /tx/<64-hex hash>. Preprod has no
+ * preview.midnightexplorer.com, with transactions at /transactions/0x<64-hex hash>. Preprod has no
  * explorer checked here yet.
  */
 export function explorerFor(network: ChainNetworkId): string | null {

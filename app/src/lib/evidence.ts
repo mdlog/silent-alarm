@@ -28,7 +28,11 @@ export function evidenceTxs(vaultName: string, vaultId: string, newestFirst: TxE
     }));
 }
 
-/** A transaction's page on the explorer, or null without an explorer or a hash. */
+/**
+ * A transaction's page on the explorer, or null without an explorer or a hash. Midnight Explorer
+ * serves transactions at /transactions/0x<hash> (its /tx/<hash> path is a 404).
+ */
 export function explorerTxUrl(explorer: string | null, txHash: string | undefined): string | null {
-  return explorer && txHash ? `${explorer}/tx/${txHash}` : null;
+  const hex = txHash?.replace(/^0x/i, '');
+  return explorer && hex ? `${explorer}/transactions/0x${hex}` : null;
 }

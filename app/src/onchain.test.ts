@@ -125,13 +125,14 @@ describe('the evidence export (judges/onchain.json)', () => {
       [ev('clawback', false, 'flag is not DURESS [MIDNIGHT_JS_P_CONTRACT_EXECUTION_FAILED]'), ev('deploy', true, 'Deployed', { txHash: 'aa'.repeat(32), block: 1 })],
       'https://preview.midnightexplorer.com',
     );
-    expect(txs.map((t) => t.explorerUrl)).toEqual([`https://preview.midnightexplorer.com/tx/${'aa'.repeat(32)}`, '']);
+    expect(txs.map((t) => t.explorerUrl)).toEqual([`https://preview.midnightexplorer.com/transactions/0x${'aa'.repeat(32)}`, '']);
   });
 });
 
 describe('explorer', () => {
   it('links a transaction hash in the call log, and nothing without one or without an explorer', () => {
-    expect(explorerTxUrl('https://preview.midnightexplorer.com', 'ab12')).toBe('https://preview.midnightexplorer.com/tx/ab12');
+    expect(explorerTxUrl('https://preview.midnightexplorer.com', 'ab12')).toBe('https://preview.midnightexplorer.com/transactions/0xab12');
+    expect(explorerTxUrl('https://preview.midnightexplorer.com', '0xab12')).toBe('https://preview.midnightexplorer.com/transactions/0xab12');
     expect(explorerTxUrl(null, 'ab12')).toBeNull();
     expect(explorerTxUrl('https://preview.midnightexplorer.com', undefined)).toBeNull();
   });
