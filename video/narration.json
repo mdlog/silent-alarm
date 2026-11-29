@@ -1,0 +1,47 @@
+[
+  {
+    "id": "hook",
+    "chip": "Silent Alarm · Midnight Preview",
+    "text": "Someone forces you to open your crypto vault. You type a PIN, and your screen says Sent, like always. But that PIN was a cry for help, and only your guardian can hear it. This is Silent Alarm, on Midnight."
+  },
+  {
+    "id": "create",
+    "chip": "localhost · New vault wizard · PIN digits blurred for this video",
+    "text": "Camille sets up her vault with her guardian. The guardian's device makes a key and four PINs: one normal, three duress, told to Camille in person, and blurred for this video. The policy is written into the contract: a recovery address and a fifteen-minute time-lock. The wallet signs the deploy and a twenty NIGHT deposit, then the guardian proves its key on chain. Three transactions, and the vault is armed."
+  },
+  {
+    "id": "normal",
+    "chip": "Owner: Withdraw · Guardian: console",
+    "text": "First, an ordinary withdrawal: two NIGHT, with the normal PIN. The wallet signs it, and the proof is made on a local proof server, so the PIN never leaves this laptop. Sent. On the right, the guardian's console reads the flag: normal."
+  },
+  {
+    "id": "duress",
+    "chip": "Owner: Withdraw · Guardian: console",
+    "text": "Now the attacker takes over: three NIGHT, sent where he says. Camille types a duress PIN. Same keypad, same screen. Sent. But on the right, the guardian's console lights up: silent alarm."
+  },
+  {
+    "id": "chain",
+    "chip": "Preview indexer · public ledger at block 318337",
+    "text": "Can anyone else tell them apart? Here is what the chain stores for both, read from the public indexer. Same circuit, same public fields. The flag is an ElGamal ciphertext on the Jubjub curve, re-randomised inside the circuit, so it is new every time. Only the guardian's key decrypts it."
+  },
+  {
+    "id": "cheat",
+    "chip": "Guardian console",
+    "text": "Can the guardian abuse that power? Try to claw back the normal withdrawal. The circuit refuses: flag is not DURESS. Nothing moves."
+  },
+  {
+    "id": "clawback",
+    "chip": "Guardian console",
+    "text": "Now the police confirm Camille is safe. The guardian claws back the duress withdrawal, proving in zero knowledge that its flag decrypts to DURESS. The funds go to her recovery address, fixed at deploy, and the vault freezes. The normal withdrawal from the same window is tainted, and swept too. Two withdrawals. Zero for the attacker."
+  },
+  {
+    "id": "harness",
+    "chip": "localhost/judges",
+    "text": "We tested the privacy claim, not just the code. A harness built a thousand vaults and trained classifiers to spot the duress withdrawal. It caught a real leak in our first contract, every single time. We fixed it, and every on-chain distinguisher is now at chance."
+  },
+  {
+    "id": "outro",
+    "chip": "github.com/mdlog/silent-alarm",
+    "text": "One hundred and eighty-six tests, seven circuits, every step on Midnight Preview. Same PIN pad. Same transaction. Only your guardian can tell. Silent Alarm."
+  }
+]
